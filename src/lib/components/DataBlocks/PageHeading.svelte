@@ -38,7 +38,7 @@
     width: fit-content;
     margin: 0 auto;
     text-align: center;
-    line-height: 1;
+    line-height: var(--leading-tight);
   }
 
   .page-header-subtitle {

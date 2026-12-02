@@ -19,7 +19,7 @@
 
 <style>
 	:global(.badge) {
-		line-height: 1;
+		line-height: var(--leading-tight);
 		padding: calc(var(--spacing) * 1) calc(var(--spacing) * 2);
 		font-weight: 600;
 		font-size: var(--text-sm);

@@ -68,7 +68,7 @@
 	}
 
 	.auth-banner-title {
-		line-height: 1;
+		line-height: var(--leading-tight);
 		text-wrap: pretty;
 		text-align: center;
 	}

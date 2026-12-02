@@ -55,7 +55,7 @@
         href={item?.url}
       >
         <i class='mobile-nav-button-icon ph-{item.url === active ? 'fill' : 'bold'} ph-{item?.icon}'></i>
-        {item?.label ?? item?.name}
+        {item?.label || item?.name}
       </a>
     {/if}
   {/each}
@@ -85,7 +85,7 @@
               onclick={modalClose}
             >
               <i class='mobile-menu-button-icon ph-{item.url === active ? 'fill' : 'bold'} ph-{item?.icon}'></i>
-              {item?.label ?? item?.name}
+              {item?.label || item?.name}
             </a>
           {/if}
         {/each}
@@ -121,7 +121,7 @@
     color: var(--color-surface-contrast-100-900);
     font-size: var(--text-xs);
     font-weight: 700;
-    line-height: 1;
+    line-height: var(--leading-tight);
     display: flex;
     flex-direction: column;
     align-items: center;

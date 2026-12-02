@@ -16,10 +16,7 @@
 {#if data?.update_count > 0}
 <Section class="archive-preview-section" wrapperWidth="var(--container-3xl)">
   <!-- Section heading and info -->
-  <div class="archive-preview-header">
-    <!-- Section heading -->
-    <SectionHeading heading="Recent Updates" color="tertiary" />
-
+  <SectionHeading class="archive-preview-heading" headingLevel="h4" heading="Recent Updates" color="tertiary">
     <!-- Archive info -->
     <div class="archive-preview-info">
       <!-- Update count + link -->
@@ -41,7 +38,7 @@
       </a>
       {/if}
     </div>
-  </div>
+  </SectionHeading>
 
   <!-- Short archive list -->
   <ul class="archive-preview-list">
@@ -62,25 +59,17 @@
 <style>
   :global(.archive-preview-section) {
     background: var(--color-tertiary-300-700);
-    padding: calc(var(--spacing) * 8) calc(var(--spacing) * 4);
+    padding: calc(var(--spacing) * 4) calc(var(--spacing) * 4);
   }
 
-  .archive-preview-header {
-    width: 100%;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-
-    @media (width >= 48rem) {
-      flex-direction: row;
-      align-items: baseline;
-      gap: calc(var(--spacing) * 4);
-    }
+  :global(.archive-preview-heading) {
+    flex-direction: row;
+    align-items: baseline;
+    gap: calc(var(--spacing) * 4);
   }
 
   .archive-preview-link {
-    color: var(--color-surface-50);
+    color: inherit;
 
     &:hover {
       color: var(--color-tertiary-500);

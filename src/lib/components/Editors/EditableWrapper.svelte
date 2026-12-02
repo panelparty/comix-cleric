@@ -94,7 +94,7 @@
 
   .drag-handle {
     font-size: 1.2rem;
-    line-height: 1;
+    line-height: var(--leading-tight);
   }
 
   .drag-handle:active {

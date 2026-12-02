@@ -18,6 +18,6 @@
     font-weight: 500;
     margin: 0 auto;
     text-wrap: pretty;
-    line-height: 1;
+    line-height: var(--leading-tight);
   }
 </style>

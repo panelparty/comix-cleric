@@ -56,14 +56,14 @@
   .item-volume-title {
     font-size: var(--text-lg);
     font-weight: 600;
-    line-height: 1;
+    line-height: var(--leading-tight);
     text-overflow: ellipsis;
     white-space: nowrap;
     overflow: hidden;
   }
 
   .item-volume-item-counts {
-    line-height: 1;
+    line-height: var(--leading-tight);
     display: flex;
     align-items: center;
     gap: calc(var(--spacing) * 2);

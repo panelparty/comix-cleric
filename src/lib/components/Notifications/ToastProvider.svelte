@@ -57,12 +57,12 @@
 
   /* Typography */
   :global(.toast-title) {
-    line-height: 1;
+    line-height: var(--leading-tight);
   }
   
   :global(.toast-description) {
     font-size: var(--text-xs);
-    line-height: 1;
+    line-height: var(--leading-tight);
   }
 
   /* Color variants */

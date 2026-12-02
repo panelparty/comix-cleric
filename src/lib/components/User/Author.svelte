@@ -69,7 +69,7 @@
   :global(.author-details) {
     display: grid;
     grid-template-columns: 1fr;
-    line-height: 1;
+    line-height: var(--leading-tight);
 
     & * {
       overflow: hidden;

@@ -186,7 +186,7 @@
 
   .cast-type {
     width: 100%;
-    line-height: 1;
+    line-height: var(--leading-tight);
     text-transform: uppercase;
     font-weight: 500;
     color: var(--color-primary-700-300);
@@ -244,7 +244,7 @@
     gap: calc(var(--spacing) * 2);
 
     & * {
-      line-height: 1;
+      line-height: var(--leading-tight);
     }
   }
 

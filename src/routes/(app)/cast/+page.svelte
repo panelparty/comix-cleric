@@ -5,6 +5,7 @@
   // Utilities
   import { createPageState } from "$lib/utils/page/pageState.svelte.js";
   import { adminRoute } from "$lib/components/Admin/Layout/navigation.js";
+  import { isNew } from "$lib/utils/date.js";
 
   // Components
   import ComingSoon from "$lib/components/Placeholders/ComingSoon.svelte";
@@ -59,6 +60,8 @@
       <ItemCard
         data={item}
         href="/cast/{item?.slug}"
+        thumb
+        isNew={isNew(item?.date_published)}
       />
       {/each}
     </ul>

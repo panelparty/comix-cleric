@@ -1,20 +1,19 @@
 <script>
-
+	// Utils
 	import { formatDate } from "$lib/utils/date";
 
-
+	// Components
 	import Image from "../Media/Image.svelte";
 
-
+	// Props
 	let {
 		data,
 		href,
 		showDate = false
 	} = $props();
-
 </script>
 
-
+<!--  -->
 <li class="item-card">
 	<a {href} class="item-card-link">
 		<Image
@@ -31,15 +30,13 @@
 				<p class="font-bold text-lg truncate">{data?.name}</p>
 			</div>
 			{#if showDate}
-				<p class="text-sm">Posted: {formatDate(data?.date_published)}</p>
+				<p class="text-sm">{formatDate(data?.date_published)}</p>
 			{/if}
 		</div>
 	</a>
 </li>
 
-
 <style>
-
 	.item-card-link {
 		overflow: hidden;
 		display: grid;
@@ -54,8 +51,7 @@
 		}
 	}
 
-
-	.item-card-image-container {
+	:global(.item-card-image-container) {
 		aspect-ratio: 1;
 		overflow: hidden;
 		display: flex;
@@ -64,14 +60,9 @@
   	color: var(--color-primary-contrast-100-900);
 	}
 
-
-	.item-card-image {
+	:global(.item-card-image) {
 		min-height: 100%;
 		min-width: 100%;
 		object-fit: cover;
 	}
-
-
-
-
 </style>

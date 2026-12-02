@@ -61,12 +61,12 @@
     font-weight: 700;
     font-size: var(--text-xs);
     color: var(--color-primary-500);
-    line-height: 1;
+    line-height: var(--leading-tight);
   }
   
   .post-profile-displayname,
   .post-profile-username {
-    line-height: 1;
+    line-height: var(--leading-tight);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;

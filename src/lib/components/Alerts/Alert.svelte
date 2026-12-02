@@ -42,7 +42,7 @@
     gap: calc(var(--spacing) * 2);
     border-width: var(--default-border-width);
     border-radius: var(--radius-md);
-    line-height: 1;
+    line-height: var(--leading-tight);
 
     &[data-preset="surface"] {
       background: var(--color-surface-100-900);

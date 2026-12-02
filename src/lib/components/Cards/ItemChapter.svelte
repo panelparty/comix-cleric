@@ -66,7 +66,7 @@
   .item-chapter-title {
     font-size: var(--text-lg);
     font-weight: 600;
-    line-height: 1;
+    line-height: var(--leading-tight);
     text-overflow: ellipsis;
     white-space: nowrap;
     overflow: hidden;

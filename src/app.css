@@ -113,6 +113,45 @@
   }
 }
 
+@layer base {
+  h1 {
+    font-size: var(--text-5xl);
+  }
+  h2 {
+    font-size: var(--text-4xl);
+  }
+  h3 {
+    font-size: var(--text-3xl);
+  }
+  h4 {
+    font-size: var(--text-2xl);
+  }
+  h5 {
+    font-size: var(--text-xl);
+  }
+  h6 {
+    font-size: var(--text-lg);
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: var(--heading-font-color);
+    font-family: var(--heading-font-family);
+    font-weight: var(--heading-font-weight);
+    font-style: var(--heading-font-style);
+    letter-spacing: var(--heading-letter-spacing);
+    line-height: var(--leading-tight);
+    text-wrap: pretty;
+
+    @media (prefers-color-scheme: dark) {
+      color: var(--heading-font-color-dark);
+    }
+  }
+}
+
 /* Custom component styles */
 @layer components {
   .border {
@@ -233,7 +272,7 @@ body {
   font-weight: 600;
   font-style: italic;
   opacity: .6;
-  line-height: 1;
+  line-height: var(--leading-tight);
   cursor: help;
 }
 
@@ -262,43 +301,6 @@ body {
   }
 }
 
-h1 {
-  font-size: var(--text-5xl);
-}
-h2 {
-  font-size: var(--text-4xl);
-}
-h3 {
-  font-size: var(--text-3xl);
-}
-h4 {
-  font-size: var(--text-2xl);
-}
-h5 {
-  font-size: var(--text-xl);
-}
-h6 {
-  font-size: var(--text-lg);
-}
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  color: var(--heading-font-color);
-  font-family: var(--heading-font-family);
-  font-weight: var(--heading-font-weight);
-  font-style: var(--heading-font-style);
-  letter-spacing: var(--heading-letter-spacing);
-  line-height: 1;
-  text-wrap: pretty;
-
-  @media (prefers-color-scheme: dark) {
-    color: var(--heading-font-color-dark);
-  }
-}
-
 /* Links */
 .link {
   color: light-dark(var(--anchor-font-color), var(--anchor-font-color-dark));
@@ -321,7 +323,7 @@ h6 {
   gap: calc(var(--spacing) * 2);
   text-decoration-line: none;
   white-space: nowrap;
-  line-height: 1;
+  line-height: var(--leading-tight);
   text-box-trim: trim-both;
   padding-block: calc(var(--spacing) * 2);
   padding-inline: calc(var(--spacing) * 3);
@@ -554,7 +556,7 @@ h6 {
   h6 {
     margin-block: 1.5em 0.75em;
     text-wrap: pretty;
-    line-height: 1;
+    line-height: var(--leading-tight);
   }
   :is(
     h1,
