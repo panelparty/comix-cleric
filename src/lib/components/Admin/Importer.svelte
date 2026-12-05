@@ -143,8 +143,8 @@
     <div class="w-full relative">
 
       <header class="flex items-center gap-2 mb-4">
-        <h4 class="h4 leading-none!">Select User{maxItems > 1 ? 's' : ''}</h4>
-        <p class="leading-none!">• {maxItems === 1 ? (selected ? 'File' : 'No File') : selected?.length} Selected</p>
+        <h4 class="h4 leading-tight!">Select User{maxItems > 1 ? 's' : ''}</h4>
+        <p class="leading-tight!">• {maxItems === 1 ? (selected ? 'File' : 'No File') : selected?.length} Selected</p>
       </header>
 
       <main>
@@ -152,7 +152,7 @@
           <div class="flex gap-2 items-center">
             <p class="">Sort:</p>
             <div class="input-group grid grid-cols-[auto_auto_auto] ">
-              <select class="ig-select text-sm px-2 py-1 leading-none min-w-36 rounded-l-md" bind:value={sort}>
+              <select class="ig-select text-sm px-2 py-1 leading-tight min-w-36 rounded-l-md" bind:value={sort}>
                 <option value="uploaded_on">Date Uploaded</option>
                 <option value="modified_on">Last Modified</option>
                 <option value="title">Title</option>
@@ -199,13 +199,13 @@
                     <div class="relative aspect-square w-full overflow-hidden rounded-t-md border-b border-surface-300-700">
                       <img src="/api/media/{file?.filename_disk}" alt="" class="min-h-full w-auto object-cover">
                       <input type="checkbox" class="input">
-                      <p class="absolute top-2 right-2 text-xs font-semibold uppercase tracking-wide p-1 leading-none bg-primary-500 text-surface-950 ">
+                      <p class="absolute top-2 right-2 text-xs font-semibold uppercase tracking-wide p-1 leading-tight bg-primary-500 text-surface-950 ">
                         {file?.type}
                       </p>
                     </div>
                     <div class="p-2 grid grid-cols-[auto_min-content] items-center">
                       <p class="-my-1 truncate text-sm font-bold">{file?.title}</p>
-                      <p class="leading-none border-l border-surface-300-700 px-2 text-xs flex items-center gap-1 capitalize"><i class="ph-bold ph-folder"></i>{file?.folder?.name}</p>
+                      <p class="leading-tight border-l border-surface-300-700 px-2 text-xs flex items-center gap-1 capitalize"><i class="ph-bold ph-folder"></i>{file?.folder?.name}</p>
                     </div>
                   </div>
                 </li> -->

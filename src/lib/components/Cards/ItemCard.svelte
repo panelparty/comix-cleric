@@ -95,7 +95,7 @@
 
   :global(.badge-new) {
     position: absolute;
-    z-index: 5;
+    z-index: 1;
     margin-inline: auto;
     right: 0;
     top: 0;

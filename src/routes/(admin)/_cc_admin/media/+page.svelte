@@ -109,7 +109,7 @@
               <!-- <div class="absolute inset-0">
                 <Input type="checkbox" class="relative top-2 left-2" inputClasses="size-5!" />
               </div> -->
-              <p class="absolute top-2 right-2 text-xs font-semibold uppercase tracking-wide p-1 leading-none bg-primary-500 text-surface-950 ">
+              <p class="absolute top-2 right-2 text-xs font-semibold uppercase tracking-wide p-1 leading-tight bg-primary-500 text-surface-950 ">
                 {file?.type}
               </p>
             </div>

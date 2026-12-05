@@ -215,7 +215,7 @@
 	</FormSection>
 
 	<FormSection>
-		<h4 class="h4 leading-none! w-full">App Details</h4>
+		<h4 class="h4 leading-tight! w-full">App Details</h4>
 		<!-- Site name input -->
 		<Input type="text" name="app_name" label="App Name" inputClasses="w-full sm:max-w-[50%]" bind:value={app_name}>
 			{#snippet tooltip()}
@@ -305,7 +305,7 @@
 	</FormSection>
 
 	<FormSection>
-		<h4 class="h4 leading-none! w-full flex items-center gap-2">App Layout</h4>
+		<h4 class="h4 leading-tight! w-full flex items-center gap-2">App Layout</h4>
 		
 		<!-- App layout input -->
 		<Input

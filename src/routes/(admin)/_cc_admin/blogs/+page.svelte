@@ -69,8 +69,8 @@
 <section class="w-full max-w-5xl mx-auto h-fit space-y-4">
   <!-- Page heading -->
   <div class="flex gap-4">
-    <h3 class="h3 leading-none! w-full flex items-center gap-2">Blog Posts <span class="font-medium text-surface-700-300 text-base mt-1">• Total: {blogsCount}</span></h3>
-    <a href="/_cc_admin/blogs/create" class="btn px-3 py-2 preset-filled-primary-500 text-surface-950! leading-none flex gap-2 items-center whitespace-nowrap"><i class="ph-bold ph-plus"></i>Add New Blog Post</a>
+    <h3 class="h3 leading-tight! w-full flex items-center gap-2">Blog Posts <span class="font-medium text-surface-700-300 text-base mt-1">• Total: {blogsCount}</span></h3>
+    <a href="/_cc_admin/blogs/create" class="btn px-3 py-2 preset-filled-primary-500 text-surface-950! leading-tight flex gap-2 items-center whitespace-nowrap"><i class="ph-bold ph-plus"></i>Add New Blog Post</a>
   </div>
   <!-- Filters and sorting -->
   <div class="bg-surface-50-950  px-4 pt-2 pb-4 min-h-16 space-y-2">
@@ -174,7 +174,7 @@
     <!-- If no blog posts exist in the server -->
     <div class="w-fit mx-auto space-y-2 flex flex-col items-center">
       <p class="text-xl md:text-2xl font-semibold">No blog posts found...</p>
-      <a href="/_cc_admin/blogs/create" class="btn not-first-of-type:w-fit px-3 py-2 preset-filled-primary-500 text-surface-950! leading-none flex gap-2 items-center whitespace-nowrap"><i class="ph-bold ph-plus"></i>Add New Blog Post</a>
+      <a href="/_cc_admin/blogs/create" class="btn not-first-of-type:w-fit px-3 py-2 preset-filled-primary-500 text-surface-950! leading-tight flex gap-2 items-center whitespace-nowrap"><i class="ph-bold ph-plus"></i>Add New Blog Post</a>
     </div>
     {/if}
   </div>

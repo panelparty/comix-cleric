@@ -258,7 +258,6 @@
     color: var(--color-primary-500);
   }
 
-
   :global(.cast-reference-container) {
     max-width: var(--container-5xl);
   }

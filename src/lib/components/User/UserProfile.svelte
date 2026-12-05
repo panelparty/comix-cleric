@@ -25,11 +25,11 @@
   <!-- Author information -->
   <div class="profile-data py-1 lg:py-2">
     <!-- Author Role -->
-    {#if role}<p class="text-xs fontmedium uppercase tracking-wide leading-none">{data?.project_role}</p>{/if}
+    {#if role}<p class="text-xs fontmedium uppercase tracking-wide leading-tight">{data?.project_role}</p>{/if}
     <!-- Author Name -->
-    <h5 class="h5 leading-none">{data?.displayname}</h5>
+    <h5 class="h5 leading-tight">{data?.displayname}</h5>
     <!-- Author social media handle, consider changing to a link to your main social account. -->
-    <p class="leading-none">@{data?.username}</p>
+    <p class="leading-tight">@{data?.username}</p>
   </div>
 
 </div>

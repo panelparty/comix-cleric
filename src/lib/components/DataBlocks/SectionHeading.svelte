@@ -7,15 +7,16 @@
 		headingAfter,
 		children,
 		class: className,
+		headingClasses,
 		color,
 		...restProps
 	} = $props();
 </script>
 
 <!-- Heading group -->
-<hgroup class="section__heading-group" data-color={color}>
+<hgroup class="section-heading__group {className}" data-color={color}>
 	<!-- Heading -->
-	<h2 class="{headingLevel} section__heading {className}" {...restProps}>
+	<h2 class="{headingLevel} section-heading__heading {headingClasses}" {...restProps}>
 		{headingBefore}
 		{heading}
 		{headingAfter}
@@ -27,12 +28,12 @@
 
 <!-- Local styles -->
 <style>
-	.section__heading-group {
+	.section-heading__group {
 		display: flex;
 		flex-direction: column;
 	}
 
-	.section__heading {
+	.section-heading__heading {
 		text-align: center;
 		text-decoration: underline;
 		text-decoration-color: transparent;
@@ -47,31 +48,31 @@
 		}
 	}
 	
-	.section__heading-group[data-color="primary"] {
+	.section-heading__group[data-color="primary"] {
 		color: var(--color-primary-950-50);
 		text-decoration-color: var(--color-primary-500);
 	}
-	.section__heading-group[data-color="secondary"] {
+	.section-heading__group[data-color="secondary"] {
 		color: var(--color-secondary-950-50);
 		text-decoration-color: var(--color-secondary-500);
 	}
-	.section__heading-group[data-color="tertiary"] {
+	.section-heading__group[data-color="tertiary"] {
 		color: var(--color-tertiary-950-50);
 		text-decoration-color: var(--color-tertiary-500);
 	}
-	.section__heading-group[data-color="success"] {
+	.section-heading__group[data-color="success"] {
 		color: var(--color-success-950-50);
 		text-decoration-color: var(--color-success-500);
 	}
-	.section__heading-group[data-color="warning"] {
+	.section-heading__group[data-color="warning"] {
 		color: var(--color-warning-950-50);
 		text-decoration-color: var(--color-warning-500);
 	}
-	.section__heading-group[data-color="error"] {
+	.section-heading__group[data-color="error"] {
 		color: var(--color-error-950-50);
 		text-decoration-color: var(--color-error-500);
 	}
-	.section__heading-group[data-color="surface"] {
+	.section-heading__group[data-color="surface"] {
 		color: var(--color-surface-950-50);
 		text-decoration-color: var(--color-surface-500);
 	}

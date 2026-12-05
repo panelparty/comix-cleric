@@ -18,9 +18,9 @@
 <!-- Component wrapper -->
 <section class="preset-filled-primary-500! p-8 w-full text-center font-medium">
   <div class="space-y-2">
-    <h2 class="h2 font-black text-pretty text-primary-950 leading-none">{data?.settings?.name}</h2>
-    <p class="text-pretty text-primary-950 leading-none">is just one of the many great projects by</p>
-    <h4 class="h4 text-secondary-950 leading-none">{#each owners as owner, i}{owner?.users_id?.displayname}{#if owners.length > 1 && i != owners.length}, {/if}{/each}!</h4>
+    <h2 class="h2 font-black text-pretty text-primary-950 leading-tight">{data?.settings?.name}</h2>
+    <p class="text-pretty text-primary-950 leading-tight">is just one of the many great projects by</p>
+    <h4 class="h4 text-secondary-950 leading-tight">{#each owners as owner, i}{owner?.users_id?.displayname}{#if owners.length > 1 && i != owners.length}, {/if}{/each}!</h4>
   </div>
 
   <hr class="hr max-w-24 mx-auto my-2 mt-3">

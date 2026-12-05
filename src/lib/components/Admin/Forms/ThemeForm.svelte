@@ -189,7 +189,7 @@
 	<!-- Custom theme section label -->
   <a href="../" class="anchor"><i class="ph-bold ph-arrow-left"></i> Back to Themes</a>
 	<div class="flex items-center gap-2">
-		<h4 class="h4 leading-none! w-fit flex items-center gap-2">Custom Theme</h4>
+		<h4 class="h4 leading-tight! w-fit flex items-center gap-2">Custom Theme</h4>
 		<button type="button" class="btn btn-sm preset-filled-surface-700-300 font-medium" onclick={()=>{preview = !preview}}>{preview ? 'Stop Previewing' : 'Preview'}</button>
 	</div>
 	<!-- Input group -->

@@ -17,12 +17,12 @@
 <!-- Text wrapper -->
 <p class="display-date {className}" {title} {...restProps}>
 	<!-- Date label -->
-	<span class="display-date-label">
+	<span class="display-date__label">
 		{label}
 	</span>
 
 	<!-- Formatted Date -->
-	<span class="display-date-date">
+	<span class="display-date__date">
 		{date ? formatDate(date) : fallback}
 	</span>
 </p>

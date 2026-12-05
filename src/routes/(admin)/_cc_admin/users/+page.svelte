@@ -21,9 +21,9 @@
   <!-- Page header -->
   <div class="flex gap-4">
     <!-- Page heading/title -->
-    <h3 class="h3 leading-none! w-full flex items-center gap-2">Staff</h3>
+    <h3 class="h3 leading-tight! w-full flex items-center gap-2">Staff</h3>
     <!-- Add staff/admin button -->
-    <a href="/_cc_admin/users/create-staff" class="btn px-3 py-2 bg-primary-500 text-surface-950! leading-none flex gap-2 items-center whitespace-nowrap"><i class="ph-bold ph-plus"></i>Add Staff</a>
+    <a href="/_cc_admin/users/create-staff" class="btn px-3 py-2 bg-primary-500 text-surface-950! leading-tight flex gap-2 items-center whitespace-nowrap"><i class="ph-bold ph-plus"></i>Add Staff</a>
   </div>
   <hr class="hr my-4">
   <!-- Staff user data table -->
@@ -33,15 +33,15 @@
   </div>
 {:else}
   <NotFound label="No staff found" />
-  <a href="/_cc_admin/users/create-staff" class="w-fit mx-auto btn px-3 py-2 bg-primary-500 text-surface-950 leading-none flex gap-2 items-center whitespace-nowrap"><i class="ph-bold ph-plus"></i>Add Staff</a>
+  <a href="/_cc_admin/users/create-staff" class="w-fit mx-auto btn px-3 py-2 bg-primary-500 text-surface-950 leading-tight flex gap-2 items-center whitespace-nowrap"><i class="ph-bold ph-plus"></i>Add Staff</a>
 {/if}
 
 <!-- Section header -->
 <div class="flex gap-4 mt-8">
   <!-- Section heading/title -->
-  <h3 class="h3 leading-none! w-full flex items-center gap-2">Guests</h3>
+  <h3 class="h3 leading-tight! w-full flex items-center gap-2">Guests</h3>
   <!-- Create user button -->
-  <a href="/_cc_admin/users/create-guest" class="btn px-3 py-2 bg-primary-500 text-surface-950! leading-none flex gap-2 items-center whitespace-nowrap"><i class="ph-bold ph-plus"></i>Add Guest</a>
+  <a href="/_cc_admin/users/create-guest" class="btn px-3 py-2 bg-primary-500 text-surface-950! leading-tight flex gap-2 items-center whitespace-nowrap"><i class="ph-bold ph-plus"></i>Add Guest</a>
 </div>
 <hr class="hr my-4">
 {#if guestCount > 0}
@@ -52,6 +52,6 @@
 </div>
 {:else}
 <NotFound label="No guests found" />
-<a href="/_cc_admin/users/create-guest" class="w-fit mx-auto btn px-3 py-2 bg-primary-500 text-surface-950 leading-none flex gap-2 items-center whitespace-nowrap"><i class="ph-bold ph-plus"></i>Add Guest</a>
+<a href="/_cc_admin/users/create-guest" class="w-fit mx-auto btn px-3 py-2 bg-primary-500 text-surface-950 leading-tight flex gap-2 items-center whitespace-nowrap"><i class="ph-bold ph-plus"></i>Add Guest</a>
 {/if}
 </section>

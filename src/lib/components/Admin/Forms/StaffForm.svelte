@@ -163,14 +163,14 @@
     <div class="w-full grid gris-rows-3 sm:grid-rows-1 sm:grid-cols-3 gap-2">
       <button
       type="button"
-        class="w-full leading-none! text-sm font-medium btn preset-filled-primary-500 gap-1 px-6 py-3 xl:px-3 xl:py-2 rounded-md"
+        class="w-full leading-tight! text-sm font-medium btn preset-filled-primary-500 gap-1 px-6 py-3 xl:px-3 xl:py-2 rounded-md"
         onclick={() => {
           openEmail = !openEmail;
         }}><i class="ph-bold ph-arrow-clockwise"></i>Change Email</button
       >
       <button
       type="button"
-        class="w-full leading-none! text-sm font-medium btn preset-filled-primary-500 gap-1 px-6 py-3 xl:px-3 xl:py-2 rounded-md"
+        class="w-full leading-tight! text-sm font-medium btn preset-filled-primary-500 gap-1 px-6 py-3 xl:px-3 xl:py-2 rounded-md"
         onclick={() => {
           openPass = !openPass;
         }}><i class="ph-bold ph-arrow-clockwise"></i>Change Password</button

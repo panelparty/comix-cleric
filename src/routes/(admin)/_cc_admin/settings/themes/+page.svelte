@@ -183,7 +183,7 @@
     onSubmit={handleSubmit}
   >
     <!-- Theme settings section label -->
-    <h4 class="h4 leading-none! w-full flex items-center gap-2">Site Theme</h4>
+    <h4 class="h4 leading-tight! w-full flex items-center gap-2">Site Theme</h4>
     <!-- Select active theme -->
     <Input type="select" name="theme" label="Active Theme" allowNull={false} options={[...customThemes, ...themesSkeleton, ...themesCC]} bind:value={activeTheme}>
       {#snippet tooltip()}

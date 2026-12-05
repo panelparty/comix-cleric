@@ -64,8 +64,8 @@
         <Input type="checkbox" label="Don't Show Again" bind:value={remember} />
         <!-- Dismiss button -->
         <div class="flex gap-2">
-          <button class="btn preset-outlined-surface-500 w-full py-4! leading-none text-base md:text-lg font-medium mt-4 md:mt-8" onclick={history.back()}>Back to Safety</button>
-          <button class="btn preset-filled-primary-500 w-full py-4! leading-none text-base md:text-lg font-medium mt-4 md:mt-8" onclick={()=>{dismissNotice()}}>{dismissLabel}</button>
+          <button class="btn preset-outlined-surface-500 w-full py-4! leading-tight text-base md:text-lg font-medium mt-4 md:mt-8" onclick={history.back()}>Back to Safety</button>
+          <button class="btn preset-filled-primary-500 w-full py-4! leading-tight text-base md:text-lg font-medium mt-4 md:mt-8" onclick={()=>{dismissNotice()}}>{dismissLabel}</button>
         </div>
       </article>
     </div>

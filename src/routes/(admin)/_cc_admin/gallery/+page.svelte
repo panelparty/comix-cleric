@@ -66,9 +66,9 @@
   <!-- Page heading -->
   <div class="flex gap-4">
     <!-- Page header with gallery item count -->
-    <h3 class="h3 leading-none! w-full flex items-center gap-2">Gallery <span class="font-medium text-surface-700-300 text-base mt-1">• Total: {galleryCount}</span></h3>
+    <h3 class="h3 leading-tight! w-full flex items-center gap-2">Gallery <span class="font-medium text-surface-700-300 text-base mt-1">• Total: {galleryCount}</span></h3>
     <!-- Create new gallery item link -->
-    <a href="/_cc_admin/gallery/create" class="btn px-3 py-2 preset-filled-primary-500 text-surface-950! leading-none flex gap-2 items-center whitespace-nowrap"><i class="ph-bold ph-plus"></i>Add New Artwork</a>
+    <a href="/_cc_admin/gallery/create" class="btn px-3 py-2 preset-filled-primary-500 text-surface-950! leading-tight flex gap-2 items-center whitespace-nowrap"><i class="ph-bold ph-plus"></i>Add New Artwork</a>
   </div>
   <!-- Sort and filter options -->
   <div class="bg-surface-50-950 px-4 pt-2 pb-4 min-h-16 space-y-2">
@@ -93,13 +93,13 @@
       <div class="w-full">
         <p class="">Filter:</p>
         <div class="flex gap-2">
-          <select class="select text-sm h-8 px-2 py-1 leading-none max-w-40" bind:value={searchParams.state.type}>
+          <select class="select text-sm h-8 px-2 py-1 leading-tight max-w-40" bind:value={searchParams.state.type}>
             <option value="*" selected>Category</option>
             {#each galleryTypes as item}
             <option value="{item?.slug}">{item?.name}</option>
             {/each}
           </select>
-          <select class="select text-sm h-8 px-2 py-1 leading-none max-w-32 " bind:value={searchParams.state.status}>
+          <select class="select text-sm h-8 px-2 py-1 leading-tight max-w-32 " bind:value={searchParams.state.status}>
             <option value="*" selected>Status</option>
             <option value="draft">Draft</option>
             <option value="scheduled">Scheduled</option>
@@ -128,13 +128,13 @@
                 <button aria-label="Close filters" class="btn  size-10 aspect-square grid place-content-center preset-filled-error-500 " onclick={()=>{closeFilters()}}><i class="ph-bold ph-x"></i></button>
               </div>
               <div class="flex flex-col gap-2">
-                <select class="select text-sm h-8 px-2 py-1 leading-none max-w-40" bind:value={searchParams.state.type}>
+                <select class="select text-sm h-8 px-2 py-1 leading-tight max-w-40" bind:value={searchParams.state.type}>
                   <option value="*" selected>Category</option>
                   {#each galleryTypes as item}
                   <option value="{item?.slug}">{item?.name}</option>
                   {/each}
                 </select>
-                <select class="select text-sm px-2 py-1 leading-none max-w-32 " bind:value={searchParams.state.status}>
+                <select class="select text-sm px-2 py-1 leading-tight max-w-32 " bind:value={searchParams.state.status}>
                   <option value="*" selected>Status</option>
                   <option value="draft">Draft</option>
                   <option value="scheduled">Scheduled</option>
@@ -180,7 +180,7 @@
     <div class="w-fit mx-auto space-y-2 flex flex-col items-center">
       <p class="text-xl md:text-2xl font-semibold">No artworks found...</p>
       <!-- Create new gallery item button -->
-      <a href="/_cc_admin/gallery/create" class="btn w-fit px-3 py-2 preset-filled-primary-500 text-surface-950! leading-none flex gap-2 items-center whitespace-nowrap"><i class="ph-bold ph-plus"></i>Add New Artwork</a>
+      <a href="/_cc_admin/gallery/create" class="btn w-fit px-3 py-2 preset-filled-primary-500 text-surface-950! leading-tight flex gap-2 items-center whitespace-nowrap"><i class="ph-bold ph-plus"></i>Add New Artwork</a>
     </div>
     {/if}
   </div>

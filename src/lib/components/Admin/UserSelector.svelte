@@ -183,9 +183,9 @@
       <!-- Modal header -->
       <div class="flex items-center gap-2 mb-4">
         <!-- Modal heading/title -->
-        <h4 class="h4 leading-none!">Select User{maxUsers > 1 ? 's' : ''}</h4>
+        <h4 class="h4 leading-tight!">Select User{maxUsers > 1 ? 's' : ''}</h4>
         <!-- Selected count -->
-        <p class="leading-none!">• {maxUsers === 1 ? (selected ? 'User' : 'No User') : selected?.length} Selected</p>
+        <p class="leading-tight!">• {maxUsers === 1 ? (selected ? 'User' : 'No User') : selected?.length} Selected</p>
       </div>
 
       <!-- Select container -->
@@ -197,7 +197,7 @@
           <div class="flex gap-2 items-center">
             <p class="">Sort:</p>
             <div class="input-group grid grid-cols-[auto_auto_auto] ">
-              <select class="ig-select text-sm px-2 py-1 leading-none min-w-36 rounded-l-md" bind:value={sort}>
+              <select class="ig-select text-sm px-2 py-1 leading-tight min-w-36 rounded-l-md" bind:value={sort}>
                 <option value="username">Username</option>
                 <option value="displayname">Displayname</option>
                 <option value="date_created">Date Created</option>

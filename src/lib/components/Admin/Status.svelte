@@ -28,7 +28,7 @@
 </script>
 
 <!-- Container -->
-<div class="w-fit px-3 py-2 leading-none rounded-full {currentStatus?.bg} {currentStatus?.color} flex items-center justify-center gap-2">
+<div class="w-fit px-3 py-2 leading-tight rounded-full {currentStatus?.bg} {currentStatus?.color} flex items-center justify-center gap-2">
   <!-- Dot indicator (decoration) -->
   <div class="rounded-full size-2 {currentStatus?.indicator}"></div>
   <!-- Fill status label -->

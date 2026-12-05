@@ -21,7 +21,7 @@
 
 <section class="w-full max-w-5xl mx-auto h-fit space-y-4">
   <!-- Page heading -->
-  <h2 class="h2 w-full max-w-prose inline-flex items-center gap-2">Series <a href="series/edit/{series?.id}" class="ml-1 leading-none! text-base font-medium btn gap-1 py-2 preset-filled-primary-500!"><i class="ph-bold ph-pencil-simple-line"></i>Edit</a></h2>
+  <h2 class="h2 w-full max-w-prose inline-flex items-center gap-2">Series <a href="series/edit/{series?.id}" class="ml-1 leading-tight! text-base font-medium btn gap-1 py-2 preset-filled-primary-500!"><i class="ph-bold ph-pencil-simple-line"></i>Edit</a></h2>
 
   <!-- Active series details -->
   <div class="w-full flex flex-col gap-4">
@@ -39,18 +39,18 @@
       <div class="flex flex-col gap-4">
         <div class="">
           <!-- Active series title -->
-          <h3 class="h3 leading-none!">{series?.name}</h3>
+          <h3 class="h3 leading-tight!">{series?.name}</h3>
           
           <!-- Active series subtitle -->
           {#if series?.subtitle != ''}
-          <p class="leading-none font-semibold text-lg text-secondary-500!">{series?.subtitle}</p>
+          <p class="leading-tight font-semibold text-lg text-secondary-500!">{series?.subtitle}</p>
           {/if}
         </div>
         
         <!-- If contributors are listed -->
         {#if contributors?.length > 0}
         <div class="">
-          <p class="inline-flex flex-wrap gap-2 leading-none">
+          <p class="inline-flex flex-wrap gap-2 leading-tight">
             Created by:
             {#each contributors as author, i}
             <span class="text-primary-500 font-medium">{fallback([author?.user_id?.displayname, author?.guest_id?.displayname])}{#if contributors?.length > 1 && i != contributors?.length - 1}, {/if}</span>

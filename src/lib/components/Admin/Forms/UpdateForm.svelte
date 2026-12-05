@@ -170,20 +170,20 @@
       <p class="leading-tight mb-4 font-bold">Status will deterimine the visibility of this update in your site.</p>
       <div class="space-y-2">
         <div class="text-surface-950-50 p-2 rounded-md bg-surface-100-900">
-          <p class="font-black leading-none mb-1">Draft:</p>
-          <p class="font-medium text-surface-800-200 leading-none">The item still needs editing or is awaiting manual publishing. Hidden from site.</p>
+          <p class="font-black leading-tight mb-1">Draft:</p>
+          <p class="font-medium text-surface-800-200 leading-tight">The item still needs editing or is awaiting manual publishing. Hidden from site.</p>
         </div>
         <div class="text-success-950-50 p-2 rounded-md bg-success-100-900">
-          <p class="font-black leading-none mb-1 flex items-center gap-1">Scheduled:</p>
-          <p class="font-medium text-success-800-200 leading-none">The item has a set publishing date in the future. Hidden from site.</p>
+          <p class="font-black leading-tight mb-1 flex items-center gap-1">Scheduled:</p>
+          <p class="font-medium text-success-800-200 leading-tight">The item has a set publishing date in the future. Hidden from site.</p>
         </div>
         <div class="text-primary-950-50 p-2 rounded-md bg-primary-100-900">
-          <p class="font-black leading-none mb-1">Published:</p>
-          <p class="font-medium text-primary-800-200 leading-none">The item is available to be viewed on your site.</p>
+          <p class="font-black leading-tight mb-1">Published:</p>
+          <p class="font-medium text-primary-800-200 leading-tight">The item is available to be viewed on your site.</p>
         </div>
         <div class="text-warning-950-50 p-2 rounded-md bg-warning-100-900">
-          <p class="font-black leading-none mb-1">Archived:</p>
-          <p class="font-medium text-warning-800-200 leading-none">A non-draft item that needs to be removed from viewing, but kept for later use. Hidden from site.</p>
+          <p class="font-black leading-tight mb-1">Archived:</p>
+          <p class="font-medium text-warning-800-200 leading-tight">A non-draft item that needs to be removed from viewing, but kept for later use. Hidden from site.</p>
         </div>
       </div>
     {/snippet}
@@ -199,32 +199,32 @@
         <p class="text-sm">We have included many presets:</p>
         <div class="space-y-2">
           <div class="p-1">
-            <p class="font-black leading-none mb-1">Main Story</p>
-            <p class="text-xs font-medium leading-none">Default. Allows the update to be part of the numbered story set.</p>
+            <p class="font-black leading-tight mb-1">Main Story</p>
+            <p class="text-xs font-medium leading-tight">Default. Allows the update to be part of the numbered story set.</p>
           </div>
           <div class="p-1">
-            <p class="font-black leading-none mb-1 flex items-center gap-1">Intermission</p>
-            <p class="text-xs font-medium leading-none">For small, usually 1 update, breaks in the story to prepare for a return.</p>
+            <p class="font-black leading-tight mb-1 flex items-center gap-1">Intermission</p>
+            <p class="text-xs font-medium leading-tight">For small, usually 1 update, breaks in the story to prepare for a return.</p>
           </div>
           <div class="p-1">
-            <p class="font-black leading-none mb-1">Hiatus</p>
-            <p class="text-xs font-medium leading-none">For notifying users of a long, potentially indefinite break from the comic.</p>
+            <p class="font-black leading-tight mb-1">Hiatus</p>
+            <p class="text-xs font-medium leading-tight">For notifying users of a long, potentially indefinite break from the comic.</p>
           </div>
           <div class="p-1">
-            <p class="font-black leading-none mb-1">Notice</p>
-            <p class="text-xs font-medium leading-none">For general notices, such as providing warnings or context.</p>
+            <p class="font-black leading-tight mb-1">Notice</p>
+            <p class="text-xs font-medium leading-tight">For general notices, such as providing warnings or context.</p>
           </div>
           <div class="p-1">
-            <p class="font-black leading-none mb-1">Snippet</p>
-            <p class="text-xs font-medium leading-none">For showing off a teaser (might be a more apt name), basically a longer "preview".</p>
+            <p class="font-black leading-tight mb-1">Snippet</p>
+            <p class="text-xs font-medium leading-tight">For showing off a teaser (might be a more apt name), basically a longer "preview".</p>
           </div>
           <div class="p-1">
-            <p class="font-black leading-none mb-1">Preview</p>
-            <p class="text-xs font-medium leading-none">For giving a very brief look at an upcoming update.</p>
+            <p class="font-black leading-tight mb-1">Preview</p>
+            <p class="text-xs font-medium leading-tight">For giving a very brief look at an upcoming update.</p>
           </div>
           <div class="p-1">
-            <p class="font-black leading-none mb-1">Misc.</p>
-            <p class="text-xs font-medium leading-none">For anything else that doesn't have a category.</p>
+            <p class="font-black leading-tight mb-1">Misc.</p>
+            <p class="text-xs font-medium leading-tight">For anything else that doesn't have a category.</p>
           </div>
         </div>
       {/snippet}

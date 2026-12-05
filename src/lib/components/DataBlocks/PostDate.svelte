@@ -16,7 +16,7 @@
 
 <!-- Container -->
 {#if created || published || updated}
-<div class="gap-container" style="--gap: 1;">
+<div class="gap-container" style="--gap: 0;">
 	<!-- Created -->
 	{#if created}<DisplayDate label={labelCreated} date={data?.date_created} />{/if}
 

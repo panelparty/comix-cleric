@@ -48,7 +48,7 @@
 </script>
 
 <!-- Page container -->
-<Section class="cast-section" wrapperWidth="var(--container-5xl)">
+<Section class="cast-list__section" wrapperWidth="var(--container-5xl)">
   <!-- Page heading component -->
   <PageHeading heading="Cast" />
 
@@ -86,7 +86,7 @@
 </Section>
 
 <style>
-  :global(.cast-section) {
+  :global(.cast-list__section) {
     padding: calc(var(--spacing) * 2);
     display: grid;
     grid-template-columns: repeat(1, minmax(0, 1fr));

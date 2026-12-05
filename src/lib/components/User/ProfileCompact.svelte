@@ -8,6 +8,14 @@
     class: className,
     ...restProps
   } = $props();
+
+  // Profile object with fallbacks
+  let profile = $derived({
+    avatar: user?.username || user?.handle,
+    role: user?.project_role,
+    displayname: user?.displayname || user?.displayName,
+    username: user?.name || user?.username || user?.handle,
+  });
 </script>
 
 <!-- Container -->
@@ -15,22 +23,37 @@
   <!-- Avatar -->
   <img
     class="post-profile-avatar"
-    src={avatar ?? "/api/media/" + user?.avatar?.filename_disk}
-    alt="{user?.username ?? user?.handle ?? "username"}'s avatar"
+    src={avatar || "/api/media/" + user?.avatar?.filename_disk}
+    alt="{profile?.avatar || "username"}'s avatar"
   />
 
   <!-- Details -->
   <div class="post-profile-details">
     <!-- Role -->
     {#if role}
-      <p class="post-profile-role">{user?.project_role ?? "role"}</p>
+      <p
+        class="post-profile-role"
+        title={profile?.role || "role"}
+      >
+        {profile?.role || "role"}
+      </p>
     {/if}
 
     <!-- Displayname -->
-    <h6 class="post-profile-displayname">{user?.displayname ?? user?.displayName ?? "Display Name"}</h6>
+    <h6
+      class="post-profile-displayname"
+      title={profile?.displayname || "Display Name"}
+    >
+      {profile?.displayname || "Display Name"}
+    </h6>
 
     <!-- Username -->
-    <p class="post-profile-username">@{user?.username ?? user?.handle ?? "username"}</p>
+    <p
+      class="post-profile-username"
+      title="@{profile?.username || "username"}"
+    >
+      @{profile?.username || "username"}
+    </p>
   </div>
 </div>
 
@@ -66,7 +89,7 @@
   
   .post-profile-displayname,
   .post-profile-username {
-    line-height: var(--leading-tight);
+    line-height: var(--leading-tighter);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;

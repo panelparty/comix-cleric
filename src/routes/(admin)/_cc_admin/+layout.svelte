@@ -134,7 +134,7 @@
 				<img src="/api/media/{data?.settings?.logo?.filename_disk}" alt="" class="h-auto">
 			</a>
 			<!-- Login request message -->
-			<h4 class="h4 text-center leading-none">Please log in to continue</h4>
+			<h4 class="h4 text-center leading-tight">Please log in to continue</h4>
 			<!-- Login form modal -->
 			<div class="w-full">
 				<Login {data} demo={data?.settings?.demo_mode} class="w-full" />

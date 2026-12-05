@@ -36,7 +36,7 @@
   <!-- Label -->
   <p class="page-limit-label">Items per page:</p>
   <!-- Select menu -->
-  <select class="select md:text-sm leading-none min-w-18 w-fit h-full" bind:value>
+  <select class="select md:text-sm leading-tight min-w-18 w-fit h-full" bind:value>
     <!-- Options -->
     {#each options as item, i}
       <option value={item?.value} selected={isSelected(i)}>{item?.label}</option>

@@ -22,10 +22,10 @@
 			wrapperClasses="item-card-image-container"
 			class="item-card-image"
 		/>
-		<div class="item-card-info-container p-2 border-t border-surface-300-700 **:leading-none space-y-2">
+		<div class="item-card-info-container p-2 border-t border-surface-300-700 **:leading-tight space-y-2">
 			<div class="w-full flex flex-col gap-2">
 				{#if data?.type}
-					<p class="w-fit px-1 py-0.5 text-sm leading-none font-semibold preset-filled-primary-500 rounded-sm">{data?.type?.name}</p>
+					<p class="w-fit px-1 py-0.5 text-sm leading-tight font-semibold preset-filled-primary-500 rounded-sm">{data?.type?.name}</p>
 				{/if}
 				<p class="font-bold text-lg truncate">{data?.name}</p>
 			</div>

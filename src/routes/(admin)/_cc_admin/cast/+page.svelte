@@ -75,9 +75,9 @@
   <!-- Page heading -->
   <div class="flex gap-4">
     <!-- Page title + item count -->
-    <h3 class="h3 leading-none! w-full flex items-center gap-2">Cast <span class="font-medium text-surface-700-300 text-base mt-1">• Total: {castCount}</span></h3>
+    <h3 class="h3 leading-tight! w-full flex items-center gap-2">Cast <span class="font-medium text-surface-700-300 text-base mt-1">• Total: {castCount}</span></h3>
     <!-- Create new cast button -->
-    <a href="/_cc_admin/cast/create" class="btn px-3 py-2 preset-filled-primary-500 text-surface-950! leading-none flex gap-2 items-center whitespace-nowrap"><i class="ph-bold ph-plus"></i>Add New Cast Member</a>
+    <a href="/_cc_admin/cast/create" class="btn px-3 py-2 preset-filled-primary-500 text-surface-950! leading-tight flex gap-2 items-center whitespace-nowrap"><i class="ph-bold ph-plus"></i>Add New Cast Member</a>
   </div>
   <!-- Sorting and filter options -->
   <div class="bg-surface-50-950  px-4 pt-2 pb-4 min-h-16 space-y-2">
@@ -188,7 +188,7 @@
     <!-- If no cast items exist in the database -->
     <div class="w-fit mx-auto space-y-2 flex flex-col items-center">
       <p class="text-xl md:text-2xl font-semibold">No cast found...</p>
-      <a href="/_cc_admin/cast/create" class="btn w-fit px-3 py-2 preset-filled-primary-500 text-surface-950! leading-none flex gap-2 items-center whitespace-nowrap"><i class="ph-bold ph-plus"></i>Add New Cast Member</a>
+      <a href="/_cc_admin/cast/create" class="btn w-fit px-3 py-2 preset-filled-primary-500 text-surface-950! leading-tight flex gap-2 items-center whitespace-nowrap"><i class="ph-bold ph-plus"></i>Add New Cast Member</a>
     </div>
     {/if}
   </div>

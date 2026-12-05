@@ -41,7 +41,7 @@
     <div class="w-full relative h-full max-h-[calc(100dvh-4rem)] grid grid-rows-[min-content_1fr]">
       <!-- Header -->
       <div class="mb-4 grid grid-cols-[auto_min-content]">
-        <h5 class="h5 leading-none! text-center text-pretty">{title}</h5>
+        <h5 class="h5 leading-tight! text-center text-pretty">{title}</h5>
         <button type="button" class="btn btn-sm preset-filled-surface-500 text-base" onclick={()=>{closeModal()}}>Close</button>
       </div>
       <!-- Preview contents container -->

@@ -33,7 +33,7 @@
       {/if}
     </div>
 
-    <div class="w-full h-fit p-2 grid grid-cols-1 *:leading-none overflow-hidden">
+    <div class="w-full h-fit p-2 grid grid-cols-1 *:leading-tight overflow-hidden">
       <p class="text-xs font-medium uppercase text-primary-500">{item?.type}</p>
       <p class="font-bold truncate" title={item?.media?.filename_download ?? ''}>{item?.media && item?.media != '' ? item?.media?.filename_download : ''}</p>
       {#if item?.hoverText}
