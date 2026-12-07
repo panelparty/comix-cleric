@@ -3,12 +3,11 @@
   import { renderMarkdown } from '$lib/utils/sanitize/output.js';
   
   // Components
-  import Author from "$lib/components/User/Author.svelte";
   import Image from "$lib/components/Media/Image.svelte";
   import Section from "$lib/components/DataBlocks/Section.svelte";
   import DisplayDate from '$lib/components/Display/DisplayDate.svelte';
   import EditLink from '$lib/components/Admin/EditLink.svelte';
-    import PostContributors from '$lib/components/DataBlocks/PostContributors.svelte';
+  import PostContributors from '$lib/components/DataBlocks/PostContributors.svelte';
 
   // Props
   let { data } = $props();

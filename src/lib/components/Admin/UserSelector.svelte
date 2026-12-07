@@ -6,7 +6,6 @@
   import { Modal, Pagination } from '@skeletonlabs/skeleton-svelte';
   import { toastError, toastSuccess } from '$lib/utils/toast';
   import Loader from '../Placeholders/Loader.svelte';
-  import Author from '../User/Author.svelte';
   import NotFound from '../Placeholders/NotFound.svelte';
   import ProfileCompact from '../User/ProfileCompact.svelte';
 

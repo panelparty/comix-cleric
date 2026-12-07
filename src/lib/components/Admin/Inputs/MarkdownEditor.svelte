@@ -4,7 +4,6 @@
   import { createTextFormatter } from "$lib/utils/formatter";
   import { screen } from "$lib/utils/breakpoints";
   import { acceptedFileTypes } from "$lib/utils/validation/schema";
-  import { consoleLog } from "$lib/utils/debug";
   import { use_html_img } from "$lib/utils/stores/adminPrefs";
 
   // Components

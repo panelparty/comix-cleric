@@ -1,4 +1,8 @@
 <script>
+  // Components
+  import Image from "../Media/Image.svelte";
+
+  // Props
   let {
     images,
     thumbs = true,
@@ -24,9 +28,10 @@
 <!-- Carousel container -->
 <div class="carousel-container {restProps?.class}" {...restProps}>
   <!-- Current image -->
-  <img
+  <Image
     src="/api/media/{images[selectedImage]?.media?.filename_disk}"
-    alt={images[selectedImage]?.media?.description}
+    alt={images[selectedImage]?.media?.description || "No description provided"}
+    wrapperClasses="carousel-image-wrapper"
     class="carousel-image"
   />
   <!-- Carousel navigation controls -->
@@ -78,9 +83,10 @@
           }}
         >
           <!-- Carousel images -->
-          <img
+          <Image
             src="/api/media/{image?.media?.filename_disk}"
             alt="{images[selectedImage]?.media?.description} preview"
+            wrapperClasses="carousel-preview-image-wrapper"
             class="carousel-preview-image"
           />
         </button>
@@ -92,12 +98,12 @@
 <!-- Local styles -->
 <style>
   .carousel-container {
-    --max-height: var(--container-xl);
-
     position: relative;
+    width: 100%;
     max-width: var(--container-5xl);
-    max-height: var(--max-height);
+    aspect-ratio: 1;
     margin: 0 auto;
+    border-width: var(--default-border-width);
     border-radius: var(--radius-xl);
     display: grid;
     grid-template-columns: repeat(1, minmax(0, 1fr));
@@ -105,75 +111,82 @@
     place-items: center;
   }
 
-  .carousel-image {
-    display: block;
-    height: 100%;
-    width: auto;
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-  }
-
-  .carousel-controls {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    justify-content: space-between;
-  }
-
-  .carousel-nav-main {
-    width: fit-content;
-    height: 100%;
-    padding: calc(var(--spacing) * 2);
-    cursor: pointer;
-
-    &:hover * {
-      background-color: var(--color-surface-50-950);
+  :global {
+    .carousel-image-wrapper {
+      display: block;
+      height: 100%;
+      width: auto;
+      aspect-ratio: 1;
+      overflow: hidden;
     }
-    &:disabled {
-      pointer-events: none;
-    }
-  }
 
-  .carousel-nav-button {
-    border-radius: var(--radius-md);
-    padding: calc(var(--spacing) * 4) calc(var(--spacing) * 2);
-    background-color: color-mix(in oklab, light-dark(var(--color-surface-50), var(--color-surface-950)) 40%, transparent);
-    display: flex;
-    justify-content: center;
-  }
+    .carousel-image {
+      min-width: 0;
+      min-height: 0;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
   
-  .carousel-preview-list {
-    max-width: var(--container-5xl);
-    display: grid;
-    gap: calc(var(--spacing) * 2);
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    padding-top: calc(var(--spacing) * 2);
-
-    @media (width >= 48rem) {
-      grid-template-columns: repeat(6, minmax(0, 1fr));
+    .carousel-controls {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: space-between;
     }
-    @media (width >= 64rem) {
-      grid-template-columns: repeat(8, minmax(0, 1fr));
+  
+    .carousel-nav-main {
+      width: fit-content;
+      height: 100%;
+      padding: calc(var(--spacing) * 2);
+      cursor: pointer;
+  
+      &:hover * {
+        background-color: var(--color-surface-50-950);
+      }
+      &:disabled {
+        pointer-events: none;
+      }
     }
-  }
-
-  .carousel-preview-button {
-    position: relative;
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    border-color: var(--color-secondary-500);
-
-    &[data-active="true"] {
-      border-width: 2px;
+  
+    .carousel-nav-button {
+      border-radius: var(--radius-md);
+      padding: calc(var(--spacing) * 4) calc(var(--spacing) * 2);
+      background-color: color-mix(in oklab, light-dark(var(--color-surface-50), var(--color-surface-950)) 40%, transparent);
+      display: flex;
+      justify-content: center;
     }
-  }
-
-  .carousel-preview-image {
-    width: auto;
-    min-width: 100%;
-    height: 100%;
-    min-height: 100%;
-    object-fit: cover;
+    
+    .carousel-preview-list {
+      max-width: var(--container-5xl);
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-auto-rows: max-content;
+      gap: calc(var(--spacing) * 2);
+  
+      @media (width >= 48rem) {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+      @media (width >= 64rem) {
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+      }
+    }
+  
+    .carousel-preview-button {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border-color: var(--color-secondary-500);
+  
+      &[data-active="true"] {
+        border-width: 2px;
+      }
+    }
+  
+    .carousel-preview-image-wrapper {
+      width: 100%;
+      aspect-ratio: 1;
+      overflow: hidden;
+    }
   }
 </style>

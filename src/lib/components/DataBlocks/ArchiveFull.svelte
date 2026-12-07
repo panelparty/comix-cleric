@@ -39,6 +39,7 @@
       tab: 'updates',
       sort: '-date_published',
       page: 1,
+      // svelte-ignore state_referenced_locally
       limit: pageLimit ?? 25,
       type: '*',
     }

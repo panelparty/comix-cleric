@@ -7,7 +7,6 @@ import { error } from "@sveltejs/kit";
 import { formAction } from "$lib/utils/api/handler";
 import { serverValidate } from "$lib/utils/validation/schema";
 import { usernameSchema } from "$lib/utils/validation/schema";
-import { consoleLog } from "$lib/utils/debug.js";
 import { setBoolean } from "$lib/utils/utils.js";
 
 export const actions = {

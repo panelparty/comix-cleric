@@ -4,7 +4,6 @@
 
   // Component imports
   import Reader from "$lib/components/Reader/Reader.svelte";
-  import Tag from "$lib/components/DataBlocks/Tag.svelte";
   import PostDescription from "$lib/components/DataBlocks/PostDescription.svelte";
   import Transcript from '$lib/components/DataBlocks/Transcript.svelte';
   import Section from "$lib/components/DataBlocks/Section.svelte";
@@ -31,20 +30,21 @@
   let lastUpdate = $derived(data?.lastUpdate ?? {});
   let contributors = $derived(data?.contributors);
 
-  let tags = [
+  // Default comic tags
+  let tags = $derived([
     {
-      label: update?.volume?.name,
+      name: update?.volume?.name,
       href: `/archive/volumes/${update?.volume?.slug}`,
     },
     {
-      label: update?.chapter?.name,
+      name: update?.chapter?.name,
       href: `/archive/volumes/${update?.chapter?.slug}`,
     },
     {
-      label: getYear(update?.date_published),
+      name: getYear(update?.date_published),
       href: `/archive/years/${getYear(update?.date_published)}`,
     },
-  ];
+  ]);
 </script>
 
 <!-- If the page content actually exists -->
@@ -111,7 +111,7 @@
   <PostDescription data={update?.description ?? ''} />
 
   <!-- Post Tags -->
-  <PostTags data={tags} />
+  <PostTags data={[...tags, ...(update?.tags || [])]} />
 </Section>
 
 <!-- Page not found -->

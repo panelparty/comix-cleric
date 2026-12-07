@@ -4,7 +4,6 @@
   import { fallback } from "$lib/utils/utils.js";
 
   // Components
-  import Tag from "$lib/components/DataBlocks/Tag.svelte";
   import Loader from "$lib/components/Placeholders/Loader.svelte";
   import StatusNotice from "$lib/components/Alerts/StatusNotice.svelte";
   import Image from "$lib/components/Media/Image.svelte";
@@ -147,7 +146,7 @@
   <!-- If this post has tags, display them -->
   {#if cast?.tags}
     <!-- Post Tags -->
-    <PostTags data={tags} />
+    <PostTags data={[...tags, ...cast?.tags]} />
   {/if}
 </Section>
 

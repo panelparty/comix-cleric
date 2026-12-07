@@ -3,7 +3,6 @@
   import { page } from '$app/stores';
 
   // Utilities
-  import { checkNull } from '$lib/utils/detectTypes';
   import { filter } from 'lodash-es';
   
   // Components

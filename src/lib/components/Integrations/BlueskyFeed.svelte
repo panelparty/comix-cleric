@@ -1,4 +1,7 @@
 ﻿<script>
+	// Svelte utilities
+	import { onMount } from 'svelte';
+
   // Utilities
 	import { ATProtoAgent } from '$lib/utils/integrations/atproto';
 	import { parseCustomTags } from '$lib/utils/data/customTags';
@@ -29,18 +32,21 @@
 	let message = $derived(data?.settings?.bsky_feed_message ?? "");
 
 	// Create a promise that will return the feed data
-	const postsPromise = ATProtoAgent()
+	let postsPromise = $state();
+	onMount(()=>{
+		postsPromise = ATProtoAgent()
 		// Get data from account
 		.getAuthorFeed({
   		actor: handle,
 			limit: feedLimit,
-			filter: 'posts_with_media',
+			filter: 'posts_no_replies',
 			includePins: true
 		})
 		// Transform data
 		.then((result) => {
 			return result.data.feed
 		});
+	});
 </script>
 
 <!-- Container -->
@@ -55,7 +61,7 @@
 		<Loader />
 	{:then posts}
 		<!-- Once posts have returned, dsiplay a list of posts -->
-		{#each posts as item (item.post.cid)}
+		{#each posts as item}
 			<a href="https://bsky.app/profile/{item.post.author.handle}/post/{item.post.uri.split('/').at(-1)}" target="_blank" class="bsky-feed-post-link {linkClasses}">
 				<div class="bsky-feed-post-container {cardClasses}">
 					{#if item?.reason?.$type.includes("reasonRepost")}
@@ -183,7 +189,7 @@
 
 	.bsky-feed-end-message {
 		background: var(--color-surface-100-900);
-		width: fit-content;
+		width: 100%;
 		margin: 0 auto;
 		display: flex;
 		flex-direction: column;

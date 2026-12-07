@@ -1,7 +1,4 @@
 <script>
-  // Utilities
-  import { formatDate } from "$lib/utils/date";
-  
   // Components
   import DisplayDate from "../Display/DisplayDate.svelte";
 

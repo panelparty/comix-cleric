@@ -16,7 +16,7 @@
   <!-- Tags list -->
   <ul class="tags-list">
     {#each data as tag}
-      <Tag label={tag?.label} href={tag?.href} />
+      <Tag label={tag?.label || tag?.name} href={tag?.href} />
     {/each}
   </ul>
 </div>

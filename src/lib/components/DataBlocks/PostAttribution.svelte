@@ -1,7 +1,6 @@
 <script>
 	// Components
-	import Author from "../User/Author.svelte";
-    import ProfileCompact from "../User/ProfileCompact.svelte";
+	import ProfileCompact from "../User/ProfileCompact.svelte";
 
 	// Props
 	let {

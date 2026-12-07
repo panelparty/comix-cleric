@@ -1,7 +1,4 @@
 <script>
-  // Utilities
-	import { screen } from "$lib/utils/breakpoints";
-
   // Components
 	import { Toaster } from "svelte-sonner";
 

@@ -4,7 +4,6 @@
 
   // Utilities
   import { createPageState } from "$lib/utils/page/pageState.svelte.js";
-  import { adminRoute } from "$lib/components/Admin/Layout/navigation.js";
   import { isNew } from "$lib/utils/date.js";
 
   // Components
