@@ -39,6 +39,7 @@
       tab: 'updates',
       sort: '-date_published',
       page: 1,
+      // svelte-ignore state_referenced_locally
       limit: pageLimit ?? 25,
       type: '*',
     }
@@ -239,7 +240,7 @@
     font-weight: 700;
     align-items: center;
     justify-content: center;
-    line-height: 1;
+    line-height: var(--leading-tight);
 
     @media (width >= 40rem) {
       width: fit-content;
@@ -267,7 +268,7 @@
     font-weight: 700;
     align-items: center;
     justify-content: center;
-    line-height: 1;
+    line-height: var(--leading-tight);
 
     &[data-active="true"] {
       background-color: var(--color-primary-700-300) !important;

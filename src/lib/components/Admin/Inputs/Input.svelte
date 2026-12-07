@@ -69,7 +69,7 @@
 </script>
 
 <!-- Input container -->
-<div class="flex flex-col gap-1 {type === 'checkbox' ? 'w-full! gap-0 flex-row-reverse items-center leading-none justify-end' : ''} {className}">
+<div class="flex flex-col gap-1 {type === 'checkbox' ? 'w-full! gap-0 flex-row-reverse items-center leading-tight justify-end' : ''} {className}">
   <!-- Before input slot -->
   {@render before?.()}
 

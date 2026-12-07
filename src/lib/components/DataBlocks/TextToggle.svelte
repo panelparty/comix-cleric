@@ -1,6 +1,5 @@
 ﻿<script>
   // Utilities
-  import { renderMarkdown } from "$lib/utils/sanitize/output";
   import ProseContainer from "./ProseContainer.svelte";
 
   // Props

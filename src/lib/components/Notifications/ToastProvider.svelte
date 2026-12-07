@@ -1,7 +1,4 @@
 <script>
-  // Utilities
-	import { screen } from "$lib/utils/breakpoints";
-
   // Components
 	import { Toaster } from "svelte-sonner";
 
@@ -57,12 +54,12 @@
 
   /* Typography */
   :global(.toast-title) {
-    line-height: 1;
+    line-height: var(--leading-tight);
   }
   
   :global(.toast-description) {
     font-size: var(--text-xs);
-    line-height: 1;
+    line-height: var(--leading-tight);
   }
 
   /* Color variants */

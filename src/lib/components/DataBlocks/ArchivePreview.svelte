@@ -16,10 +16,7 @@
 {#if data?.update_count > 0}
 <Section class="archive-preview-section" wrapperWidth="var(--container-3xl)">
   <!-- Section heading and info -->
-  <div class="archive-preview-header">
-    <!-- Section heading -->
-    <SectionHeading heading="Recent Updates" color="tertiary" />
-
+  <SectionHeading class="archive-preview-heading" headingLevel="h3" heading="Recent Updates" color="tertiary">
     <!-- Archive info -->
     <div class="archive-preview-info">
       <!-- Update count + link -->
@@ -41,7 +38,7 @@
       </a>
       {/if}
     </div>
-  </div>
+  </SectionHeading>
 
   <!-- Short archive list -->
   <ul class="archive-preview-list">
@@ -55,48 +52,47 @@
   </ul>
 
   <!-- Full archive link -->
-  <a class="button archive-link" href="/archive">View Archive</a>
+  <a class="button archive-preview-archive-link" href="/archive">View Archive</a>
 </Section>
 {/if}
 
 <style>
-  :global(.archive-preview-section) {
-    background: var(--color-tertiary-300-700);
-    padding: calc(var(--spacing) * 8) calc(var(--spacing) * 4);
-  }
-
-  .archive-preview-header {
-    width: 100%;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-
-    @media (width >= 48rem) {
-      flex-direction: row;
+  :global {
+    .archive-preview-section {
+      background: var(--color-tertiary-300-700);
+      padding: calc(var(--spacing) * 4) calc(var(--spacing) * 4);
+    }
+    
+    .archive-preview-heading {
+      flex-direction: column !important;
       align-items: baseline;
-      gap: calc(var(--spacing) * 4);
+      
+      @media (width >= 48rem) {
+        flex-direction: row !important;
+        gap: calc(var(--spacing) * 2);
+      }
     }
-  }
 
-  .archive-preview-link {
-    color: var(--color-surface-50);
-
-    &:hover {
-      color: var(--color-tertiary-500);
+    .archive-preview-link {
+      color: inherit;
+  
+      &:hover {
+        color: var(--color-tertiary-500);
+      }
     }
-  }
-
-  .archive-preview-list {
-    width: 100%;
-    margin: 0 auto;
-    gap: calc(var(--spacing) * 2);
-    display: grid;
-    grid-template-columns: repeat(1, minmax(0, 1fr));
-  }
-
-  .archive-link {
-    background: var(--color-tertiary-500);
-    color: var(--color-tertiary-contrast-500);
+  
+    .archive-preview-list {
+      width: 100%;
+      margin: 0 auto;
+      gap: calc(var(--spacing) * 2);
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+    }
+  
+    .archive-preview-archive-link {
+      padding: calc(var(--spacing) * 2) calc(var(--spacing) * 4);
+      background: var(--color-tertiary-500);
+      color: var(--color-tertiary-contrast-500);
+    }
   }
 </style>

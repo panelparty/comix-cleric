@@ -84,9 +84,9 @@
   <!-- Section header -->
   <div class="w-full flex flex-col md:flex-row gap-2 md:gap-4">
     <!-- Section heading/title -->
-    <h3 class="h3 leading-none! w-fit mx-auto md:w-full flex items-center gap-2 whitespace-nowrap">Updates <span class="font-medium text-surface-700-300 text-base mt-1">• Total: {updateCount}</span></h3>
+    <h3 class="h3 leading-tight! w-fit mx-auto md:w-full flex items-center gap-2 whitespace-nowrap">Updates <span class="font-medium text-surface-700-300 text-base mt-1">• Total: {updateCount}</span></h3>
     <!-- Create new update button -->
-    <a href="/_cc_admin/updates/create" class="px-3 py-3 md:py-2 btn preset-filled-primary-500 text-surface-950! leading-none flex gap-2 items-center whitespace-nowrap"><i class="ph-bold ph-plus"></i>Add New Update</a>
+    <a href="/_cc_admin/updates/create" class="px-3 py-3 md:py-2 btn preset-filled-primary-500 text-surface-950! leading-tight flex gap-2 items-center whitespace-nowrap"><i class="ph-bold ph-plus"></i>Add New Update</a>
   </div>
   <!-- Existing items -->
   <div class="w-full bg-surface-50-950 md:px-4 pt-2 pb-4 min-h-16 space-y-2">
@@ -231,7 +231,7 @@
     <!-- If no updates exist in the database -->
     <div class="w-fit mx-auto space-y-2 flex flex-col items-center">
       <p class="text-xl md:text-2xl font-semibold">No updates found...</p>
-      <a href="/_cc_admin/updates/create" class="btn w-fit px-3 py-2 preset-filled-primary-500 text-surface-950! leading-none flex gap-2 items-center whitespace-nowrap"><i class="ph-bold ph-plus"></i>Add New Update</a>
+      <a href="/_cc_admin/updates/create" class="btn w-fit px-3 py-2 preset-filled-primary-500 text-surface-950! leading-tight flex gap-2 items-center whitespace-nowrap"><i class="ph-bold ph-plus"></i>Add New Update</a>
     </div>
     {/if}
   </div>

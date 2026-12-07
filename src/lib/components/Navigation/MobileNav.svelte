@@ -3,7 +3,6 @@
   import { page } from '$app/stores';
 
   // Utilities
-  import { checkNull } from '$lib/utils/detectTypes';
   import { filter } from 'lodash-es';
   
   // Components
@@ -46,7 +45,7 @@
 </script>
 
 <!-- Navigation container -->
-<nav class="mobile-nav shadow-xl" data-show={showNav} style="grid-template-columns: repeat({thumbCount + 1}, auto);">
+<nav class="mobile-nav shadow-xl" data-show={showNav} style="grid-template-columns: repeat({thumbCount + 1}, 1fr);">
   {#each pages as item, i}
     {#if item?.show_thumb && item?.status === 'published'}
       <a
@@ -55,7 +54,7 @@
         href={item?.url}
       >
         <i class='mobile-nav-button-icon ph-{item.url === active ? 'fill' : 'bold'} ph-{item?.icon}'></i>
-        {item?.label ?? item?.name}
+        {item?.label || item?.name}
       </a>
     {/if}
   {/each}
@@ -68,6 +67,7 @@
     triggerClasses="button mobile-nav-button"
     contentClasses="mobile-nav-menu"
     positioning={{ placement: "top" }}
+    zIndex={50}
   >
     {#snippet trigger()}
       <i class='text-2xl ph-{openMore === true ? 'fill' : 'bold'} ph-dots-three'></i>
@@ -85,7 +85,7 @@
               onclick={modalClose}
             >
               <i class='mobile-menu-button-icon ph-{item.url === active ? 'fill' : 'bold'} ph-{item?.icon}'></i>
-              {item?.label ?? item?.name}
+              {item?.label || item?.name}
             </a>
           {/if}
         {/each}
@@ -96,7 +96,7 @@
 
 <style>
   .mobile-nav {
-    background: var(--color-tertiary-500);
+    background: var(--color-surface-500);
     width: 100%;
     max-width: 100vw;
     max-height: fit-content;
@@ -117,16 +117,17 @@
     background: var(--color-surface-100-900);
     width: 100%;
     height: 100%;
-    padding-block: calc(var(--spacing) * 3);
+    padding-inline: 0;
+    padding-block: calc(var(--spacing) * 2);
     color: var(--color-surface-contrast-100-900);
     font-size: var(--text-xs);
     font-weight: 700;
-    line-height: 1;
+    line-height: var(--leading-tight);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: calc(var(--spacing) * 2);
+    gap: calc(var(--spacing) * 1);
     border-radius: 0;
 
     &[data-active="true"],
@@ -147,11 +148,12 @@
     width: 100%;
     height: fit-content;
     max-height: 100%;
-    padding: calc(var(--spacing) * 4);
+    padding: calc(var(--spacing) * 1);
     display: flex;
     flex-direction: column;
-    gap: calc(var(--spacing) * 4);
+    gap: calc(var(--spacing) * 2);
     overflow-y: auto;
+    z-index: 50;
   }
 
   .mobile-nav-menu-wrapper {
@@ -159,7 +161,7 @@
     height: fit-content;
     display: flex;
     flex-direction: column;
-    gap: calc(var(--spacing) * 2);
+    gap: calc(var(--spacing) * 1);
     align-items: center;
     justify-content: end;
   }

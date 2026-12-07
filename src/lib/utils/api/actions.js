@@ -5,6 +5,7 @@ import { error } from "@sveltejs/kit";
 
 // Utilities
 import { isArray } from "lodash-es";
+import { consoleError } from "../debug";
 
 // Update contributors function
 export async function updateContributors(req, collName, postId, users) {

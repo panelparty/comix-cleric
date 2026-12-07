@@ -104,7 +104,7 @@
 
       {/if}
       <div class="absolute left-2 bottom-2 px-2 py-1 bg-surface-50-950 rounded-md">
-        <p class="text-sm italic leading-none text-surface-700-300">{desc ?? 'No description provided...'}</p>
+        <p class="text-sm italic leading-tight text-surface-700-300">{desc ?? 'No description provided...'}</p>
       </div>
     </div>
   </div>

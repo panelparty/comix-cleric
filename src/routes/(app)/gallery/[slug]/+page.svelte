@@ -28,16 +28,16 @@
 {#if gallery}
 <!-- Gallery carousel -->
 <Section wrapperWidth="var(--container-5xl)">
-  <Carousel images={featured_media} />
-</Section>
-
-<!-- Page container -->
-<Section wrapperWidth="var(--container-3xl)">
   <!-- Draft/Archived notice -->
   <StatusNotice
     {data}
     status={gallery?.status}
   />
+  <Carousel images={featured_media} />
+</Section>
+
+<!-- Page container -->
+<Section wrapperWidth="var(--container-3xl)">
 
   <!-- Admin edit link -->
   <EditLink {data} type="gallery" id={gallery?.id} />

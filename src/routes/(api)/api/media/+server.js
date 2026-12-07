@@ -4,7 +4,7 @@
 import { json } from "@sveltejs/kit";
 
 // Utilities
-import { consoleError, consoleLog } from "$lib/utils/debug.js";
+import { consoleError } from "$lib/utils/debug.js";
 
 // SvelteKit GET function
 export async function GET({ url, locals }) {

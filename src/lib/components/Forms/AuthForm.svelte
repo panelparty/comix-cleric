@@ -209,7 +209,7 @@
   {#if formState === "login"}
     <!-- Card heading/title -->
     <!-- TODO: Make customizable -->
-    <h5 class="h5 text-center mx-auto mb-6 text-pretty leading-none">Welcome back! Please log in.</h5>
+    <h5 class="h5 text-center mx-auto mb-6 text-pretty leading-tight">Welcome back! Please log in.</h5>
     <!-- Login form -->
     <form
       class="space-y-4"
@@ -263,7 +263,7 @@
     {#if register === true && data?.settings?.user_register === true}
     <div class="mt-6 mx-auto w-fit text-center">
       <!-- Call to action -->
-      <p class="leading-none">Need an account?</p>
+      <p class="leading-tight">Need an account?</p>
       <!-- Changes form to registration mode -->
       <button
         onclick={() => {
@@ -280,7 +280,7 @@
   {:else if formState === "register" && data?.settings?.user_register === true}
     <!-- Card heading/title -->
     <!-- TODO: Make customizable -->
-    <h5 class="h5 text-center mx-auto mb-6 text-pretty leading-none">
+    <h5 class="h5 text-center mx-auto mb-6 text-pretty leading-tight">
       Welcome! We're glad you're here!
     </h5>
     <!-- Registration form -->
@@ -403,7 +403,7 @@
       </div>
       <!-- PolicyModal Disclaimer -->
       <!-- TODO: Make this customizable -->
-      <div class="text-sm leading-none">
+      <div class="text-sm leading-tight">
         <p>By creating an account, you're confirming that you've read and agree to our <PolicyModal class="text-success-500 font-bold inline" /></p>
       </div>
       <!-- Submit button -->
@@ -418,7 +418,7 @@
     <div class="mt-6 mx-auto w-fit text-center">
       <!-- Call to action -->
       <!-- TODO: Make customizable -->
-      <p class="leading-none">Already have an account?</p>
+      <p class="leading-tight">Already have an account?</p>
       <!-- Changes form to login mode -->
       <button
         onclick={() => {
@@ -434,7 +434,7 @@
       use:enhance={handleReset}
       class="space-y-4"
     >
-      <h5 class="h5 text-center mx-auto mb-6 text-pretty leading-none">
+      <h5 class="h5 text-center mx-auto mb-6 text-pretty leading-tight">
         Request Password Reset
       </h5>
 

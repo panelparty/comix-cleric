@@ -13,7 +13,7 @@
   import DeleteConfirm from "$lib/components/Admin/DeleteConfirm.svelte";
   import Image from "$lib/components/Media/Image.svelte";
   import CopyButton from "$lib/components/Functional/CopyButton.svelte";
-  import Input from "$lib/components/Admin/Inputs/Input.svelte";
+  // import Input from "$lib/components/Admin/Inputs/Input.svelte";
   
   // Export props
   let { data } = $props()
@@ -85,7 +85,7 @@
 
   <!-- Media list with previews -->
   <div class="w-full h-full min-h-0 grid grid-cols-1 grid-rows-[minmax(0,1fr)_min-content]">
-    <ul class="relative h-full list-none! p-2 border border-surface-300-700 card grid gap-2 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 overflow-y-auto">
+    <ul class="relative h-full list-none! p-2 border border-surface-300-700 card grid gap-2 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 auto-rows-max overflow-y-auto">
       {#each data?.files as file, i}
       <li class="">
         <a href="media/edit/{file?.id}" class="flex border border-surface-300-700 btn p-0! cursor-pointer">
@@ -109,7 +109,7 @@
               <!-- <div class="absolute inset-0">
                 <Input type="checkbox" class="relative top-2 left-2" inputClasses="size-5!" />
               </div> -->
-              <p class="absolute top-2 right-2 text-xs font-semibold uppercase tracking-wide p-1 leading-none bg-primary-500 text-surface-950 ">
+              <p class="absolute top-2 right-2 text-xs font-semibold uppercase tracking-wide p-1 leading-tight bg-primary-500 text-surface-950 ">
                 {file?.type}
               </p>
             </div>

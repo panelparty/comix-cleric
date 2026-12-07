@@ -1,7 +1,4 @@
 <script>
-  // Utilities
-  import { formatDate } from "$lib/utils/date";
-  
   // Components
   import DisplayDate from "../Display/DisplayDate.svelte";
 
@@ -77,7 +74,7 @@
     align-items: center;
     font-size: var(--text-sm);
     gap: calc(var(--spacing) * 1);
-    line-height: 1;
+    line-height: var(--leading-tight);
 
     span {
       text-overflow: ellipsis;
@@ -89,7 +86,7 @@
   .item-update-title {
     font-size: var(--text-lg);
     font-weight: 600;
-    line-height: 1;
+    line-height: var(--leading-tight);
     text-overflow: ellipsis;
     white-space: nowrap;
     overflow: hidden;

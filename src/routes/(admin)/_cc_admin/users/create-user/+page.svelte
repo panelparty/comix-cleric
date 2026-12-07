@@ -20,7 +20,7 @@
 
   <!-- Section title -->
   <!-- TODO: Move into form component -->
-  <h3 class="h3 leading-none!">Create New Reader Account</h3>
+  <h3 class="h3 leading-tight!">Create New Reader Account</h3>
   <!-- User form component -->
   <UserForm {data} create />
 

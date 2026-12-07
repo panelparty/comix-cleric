@@ -51,8 +51,9 @@
 
 <style>
 	.pagination-container {
+		background: var(--color-surface-50-950);
 		position: sticky;
-		z-index: 50;
+		z-index: 25;
 		bottom: 0;
 		padding-block: calc(var(--spacing) * 4);
 		display: grid;

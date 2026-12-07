@@ -138,7 +138,7 @@
   {#snippet content()}
     <div class="w-full relative">
       <div>
-        <h4 class="h4 leading-none! mb-4">Create {guest ? 'Guest' : 'User'}</h4>
+        <h4 class="h4 leading-tight! mb-4">Create {guest ? 'Guest' : 'User'}</h4>
       </div>
       <!-- Type Select -->
       <!-- <div class="">

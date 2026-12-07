@@ -4,7 +4,7 @@
 
   // Utilities
   import { createPageState } from "$lib/utils/page/pageState.svelte.js";
-  import { adminRoute } from "$lib/components/Admin/Layout/navigation.js";
+  import { isNew } from "$lib/utils/date.js";
 
   // Components
   import ComingSoon from "$lib/components/Placeholders/ComingSoon.svelte";
@@ -47,7 +47,7 @@
 </script>
 
 <!-- Page container -->
-<Section class="cast-section" wrapperWidth="var(--container-5xl)">
+<Section class="cast-list__section" wrapperWidth="var(--container-5xl)">
   <!-- Page heading component -->
   <PageHeading heading="Cast" />
 
@@ -59,6 +59,8 @@
       <ItemCard
         data={item}
         href="/cast/{item?.slug}"
+        thumb
+        isNew={isNew(item?.date_published)}
       />
       {/each}
     </ul>
@@ -83,7 +85,7 @@
 </Section>
 
 <style>
-  :global(.cast-section) {
+  :global(.cast-list__section) {
     padding: calc(var(--spacing) * 2);
     display: grid;
     grid-template-columns: repeat(1, minmax(0, 1fr));

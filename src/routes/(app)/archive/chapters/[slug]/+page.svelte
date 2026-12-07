@@ -11,7 +11,6 @@
   import NotFound from '$lib/components/Placeholders/NotFound.svelte';
   import DisplayDate from '$lib/components/Display/DisplayDate.svelte';
   import EditLink from '$lib/components/Admin/EditLink.svelte';
-    import { consoleLog } from '$lib/utils/debug.js';
   
   // Export props
   let { data } = $props();

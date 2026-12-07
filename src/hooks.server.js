@@ -1,5 +1,5 @@
 // Utilities
-import { normalizeUrl, redirect } from "@sveltejs/kit";
+import { redirect } from "@sveltejs/kit";
 import { isArray } from "lodash-es";
 import { sequence } from "@sveltejs/kit/hooks";
 import { csrf } from "./hooks/csrf";

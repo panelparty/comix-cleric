@@ -48,6 +48,11 @@
 
 <style>
   .post-number {
+    white-space: nowrap;
     width: 5ch;
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-normal);
+    display: inline-flex;
+    align-items: center;
   }
 </style>

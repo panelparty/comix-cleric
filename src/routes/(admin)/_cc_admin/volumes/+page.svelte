@@ -56,8 +56,8 @@
 
 <section class="w-full max-w-5xl mx-auto h-fit space-y-4">
   <div class="flex gap-4">
-    <h3 class="h3 leading-none! w-full flex items-center gap-2">Volumes <span class="font-medium text-surface-700-300 text-base mt-1">• Total: {volumesCount}</span></h3>
-    <a href="/_cc_admin/volumes/create" class="btn px-3 py-2 preset-filled-primary-500 text-surface-950! leading-none flex gap-2 items-center whitespace-nowrap"><i class="ph-bold ph-plus"></i>Add New Volume</a>
+    <h3 class="h3 leading-tight! w-full flex items-center gap-2">Volumes <span class="font-medium text-surface-700-300 text-base mt-1">• Total: {volumesCount}</span></h3>
+    <a href="/_cc_admin/volumes/create" class="btn px-3 py-2 preset-filled-primary-500 text-surface-950! leading-tight flex gap-2 items-center whitespace-nowrap"><i class="ph-bold ph-plus"></i>Add New Volume</a>
   </div>
   <hr class="hr my-4">
   <div class="bg-surface-50-950  px-4 pt-2 pb-4 min-h-16 space-y-2">
@@ -141,7 +141,7 @@
     {:else}
     <div class="w-fit mx-auto space-y-2 flex flex-col items-center">
       <p class="text-xl md:text-2xl font-semibold">No volumes found...</p>
-      <a href="/_cc_admin/volumes/create" class="btn w-fit px-3 py-2 preset-filled-primary-500 text-surface-950! leading-none flex gap-2 items-center whitespace-nowrap"><i class="ph-bold ph-plus"></i>Add New Volume</a>
+      <a href="/_cc_admin/volumes/create" class="btn w-fit px-3 py-2 preset-filled-primary-500 text-surface-950! leading-tight flex gap-2 items-center whitespace-nowrap"><i class="ph-bold ph-plus"></i>Add New Volume</a>
     </div>
     {/if}
   </div>

@@ -44,7 +44,7 @@
     color: var(--color-primary-contrast-200-800);
     font-weight: 500;
     font-size: var(--text-sm);
-    line-height: 1;
+    line-height: var(--leading-tight);
     padding: calc(var(--spacing) * 1) calc(var(--spacing) * 2);
     display: grid;
     grid-template-columns: repeat(1, minmax(0, 1fr));

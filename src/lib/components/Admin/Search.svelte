@@ -90,27 +90,27 @@
         <main class="space-y-2">
           <div class="flex items-center gap-2">
             <input type="checkbox" name="title" id="title" class="checkbox" bind:checked={title}>
-            <label for="title" class="leading-none">Include Title</label>
+            <label for="title" class="leading-tight">Include Title</label>
           </div>
           <div class="flex items-center gap-2">
             <input type="checkbox" name="title" id="title" class="checkbox" bind:checked={slug}>
-            <label for="title" class="leading-none">Include Slug</label>
+            <label for="title" class="leading-tight">Include Slug</label>
           </div>
           <div class="flex items-center gap-2">
             <input type="checkbox" name="title" id="title" class="checkbox" bind:checked={page_number}>
-            <label for="title" class="leading-none">Include Page Number</label>
+            <label for="title" class="leading-tight">Include Page Number</label>
           </div>
           <div class="flex items-center gap-2">
             <input type="checkbox" name="title" id="title" class="checkbox" bind:checked={transcript}>
-            <label for="title" class="leading-none">Include Transcript</label>
+            <label for="title" class="leading-tight">Include Transcript</label>
           </div>
           <div class="flex items-center gap-2">
             <input type="checkbox" name="title" id="title" class="checkbox" bind:checked={blurb}>
-            <label for="title" class="leading-none">Include Blurb</label>
+            <label for="title" class="leading-tight">Include Blurb</label>
           </div>
           <div class="flex items-center gap-2">
             <input type="checkbox" name="title" id="title" class="checkbox" bind:checked={authors_note}>
-            <label for="title" class="leading-none">Include Creator's Note</label>
+            <label for="title" class="leading-tight">Include Creator's Note</label>
           </div>
         </main>
       {/snippet}

@@ -94,7 +94,7 @@
         <!-- Header -->
         <div class="mb-4">
           <!-- Delete heading -->
-          <h5 class="h5 leading-none! text-center text-pretty">Are you sure you would like to permanently delete <mark class="mark">"{name}"</mark>?</h5>
+          <h5 class="h5 leading-tight! text-center text-pretty">Are you sure you would like to permanently delete <mark class="mark">"{name}"</mark>?</h5>
           <!-- Delete disclaimer -->
           <p>This action cannot be undone.</p>
         </div>

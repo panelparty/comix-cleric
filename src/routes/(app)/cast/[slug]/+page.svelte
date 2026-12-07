@@ -4,7 +4,6 @@
   import { fallback } from "$lib/utils/utils.js";
 
   // Components
-  import Tag from "$lib/components/DataBlocks/Tag.svelte";
   import Loader from "$lib/components/Placeholders/Loader.svelte";
   import StatusNotice from "$lib/components/Alerts/StatusNotice.svelte";
   import Image from "$lib/components/Media/Image.svelte";
@@ -147,7 +146,7 @@
   <!-- If this post has tags, display them -->
   {#if cast?.tags}
     <!-- Post Tags -->
-    <PostTags data={tags} />
+    <PostTags data={[...tags, ...cast?.tags]} />
   {/if}
 </Section>
 
@@ -186,7 +185,7 @@
 
   .cast-type {
     width: 100%;
-    line-height: 1;
+    line-height: var(--leading-tight);
     text-transform: uppercase;
     font-weight: 500;
     color: var(--color-primary-700-300);
@@ -244,7 +243,7 @@
     gap: calc(var(--spacing) * 2);
 
     & * {
-      line-height: 1;
+      line-height: var(--leading-tight);
     }
   }
 
@@ -257,7 +256,6 @@
     font-weight: 700;
     color: var(--color-primary-500);
   }
-
 
   :global(.cast-reference-container) {
     max-width: var(--container-5xl);

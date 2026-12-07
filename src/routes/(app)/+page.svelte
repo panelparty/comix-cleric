@@ -5,7 +5,6 @@
   import ArchivePreview from "$lib/components/DataBlocks/ArchivePreview.svelte";
   import BlogPreview from "$lib/components/DataBlocks/BlogPreview.svelte";
   import BlueskyFeed from "$lib/components/Integrations/BlueskyFeed.svelte";
-  import DataPreview from "$lib/components/Debug/DataPreview.svelte";
   import Reader from "$lib/components/Reader/Reader.svelte";
 
   // Props
@@ -13,7 +12,6 @@
 
   // Destructure data
   let mainSection = $derived(data?.main_section);
-
 </script>
 
 <!-- Injected into this pages <head> element -->

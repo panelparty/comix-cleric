@@ -35,7 +35,7 @@
 <!-- Page container -->
 <section class="w-full max-w-5xl mx-auto h-fit space-y-4">
   <!-- Page heading -->
-  <h3 class="h3 leading-none! w-full">Series: {data?.settings?.name}</h3>
+  <h3 class="h3 leading-tight! w-full">Series: {data?.settings?.name}</h3>
 
   <!-- Comic stats component -->
   <!-- TODO: Move into separate component -->
@@ -76,16 +76,16 @@
   }
   <div class="border rounded-xl p-2 md:p-4 min-h-16 space-y-2">
     <!-- Panel heading -->
-    <h6 class="leading-none! text-xs font-semibold tracking-wide">Quick Access</h6>
+    <h6 class="leading-tight! text-xs font-semibold tracking-wide">Quick Access</h6>
 
     <!-- Tab group buttons -->
     <div class="grid grid-cols-2 md:flex md:flex-nowrap gap-1 md:**:rounded-none md:**:first:rounded-l-md md:**:last:rounded-r-md">
-      {#if updateCount > 0}<button onclick={()=>{quickTab = 'updates'}} class="w-full flex justify-center preset-filled-surface-100-900 text-primary-500 font-semibold text-xs md:text-sm leading-none px-4 p-2 rounded-md {quickTab === 'updates' ? 'preset-filled-primary-500!' : ''}">Updates</button>{/if}
-      {#if volumeCount > 0}<button onclick={()=>{quickTab = 'volumes'}} class="w-full flex justify-center preset-filled-surface-100-900 text-primary-500 font-semibold text-xs md:text-sm leading-none px-4 p-2 rounded-md {quickTab === 'volumes' ? 'preset-filled-primary-500!' : ''}">Volumes</button>{/if}
-      {#if chapterCount > 0}<button onclick={()=>{quickTab = 'chapters'}} class="w-full flex justify-center preset-filled-surface-100-900 text-primary-500 font-semibold text-xs md:text-sm leading-none px-4 p-2 rounded-md {quickTab === 'chapters' ? 'preset-filled-primary-500!' : ''}">Chapters</button>{/if}
-      {#if castCount > 0}<button onclick={()=>{quickTab = 'cast'}} class="w-full flex justify-center preset-filled-surface-100-900 text-primary-500 font-semibold text-xs md:text-sm leading-none px-4 p-2 rounded-md {quickTab === 'cast' ? 'preset-filled-primary-500!' : ''}">Cast</button>{/if}
-      {#if galleryCount > 0}<button onclick={()=>{quickTab = 'gallery'}} class="w-full flex justify-center preset-filled-surface-100-900 text-primary-500 font-semibold text-xs md:text-sm leading-none px-4 p-2 rounded-md {quickTab === 'gallery' ? 'preset-filled-primary-500!' : ''}">Gallery</button>{/if}
-      {#if blogsCount > 0}<button onclick={()=>{quickTab = 'blogs'}} class="w-full flex justify-center preset-filled-surface-100-900 text-primary-500 font-semibold text-xs md:text-sm leading-none px-4 p-2 rounded-md {quickTab === 'blogs' ? 'preset-filled-primary-500!' : ''}">Blogs</button>{/if}
+      {#if updateCount > 0}<button onclick={()=>{quickTab = 'updates'}} class="w-full flex justify-center preset-filled-surface-100-900 text-primary-500 font-semibold text-xs md:text-sm leading-tight px-4 p-2 rounded-md {quickTab === 'updates' ? 'preset-filled-primary-500!' : ''}">Updates</button>{/if}
+      {#if volumeCount > 0}<button onclick={()=>{quickTab = 'volumes'}} class="w-full flex justify-center preset-filled-surface-100-900 text-primary-500 font-semibold text-xs md:text-sm leading-tight px-4 p-2 rounded-md {quickTab === 'volumes' ? 'preset-filled-primary-500!' : ''}">Volumes</button>{/if}
+      {#if chapterCount > 0}<button onclick={()=>{quickTab = 'chapters'}} class="w-full flex justify-center preset-filled-surface-100-900 text-primary-500 font-semibold text-xs md:text-sm leading-tight px-4 p-2 rounded-md {quickTab === 'chapters' ? 'preset-filled-primary-500!' : ''}">Chapters</button>{/if}
+      {#if castCount > 0}<button onclick={()=>{quickTab = 'cast'}} class="w-full flex justify-center preset-filled-surface-100-900 text-primary-500 font-semibold text-xs md:text-sm leading-tight px-4 p-2 rounded-md {quickTab === 'cast' ? 'preset-filled-primary-500!' : ''}">Cast</button>{/if}
+      {#if galleryCount > 0}<button onclick={()=>{quickTab = 'gallery'}} class="w-full flex justify-center preset-filled-surface-100-900 text-primary-500 font-semibold text-xs md:text-sm leading-tight px-4 p-2 rounded-md {quickTab === 'gallery' ? 'preset-filled-primary-500!' : ''}">Gallery</button>{/if}
+      {#if blogsCount > 0}<button onclick={()=>{quickTab = 'blogs'}} class="w-full flex justify-center preset-filled-surface-100-900 text-primary-500 font-semibold text-xs md:text-sm leading-tight px-4 p-2 rounded-md {quickTab === 'blogs' ? 'preset-filled-primary-500!' : ''}">Blogs</button>{/if}
     </div>
 
     <!-- Tab contents -->

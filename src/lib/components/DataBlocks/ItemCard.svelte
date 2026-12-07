@@ -1,20 +1,19 @@
 <script>
-
+	// Utils
 	import { formatDate } from "$lib/utils/date";
 
-
+	// Components
 	import Image from "../Media/Image.svelte";
 
-
+	// Props
 	let {
 		data,
 		href,
 		showDate = false
 	} = $props();
-
 </script>
 
-
+<!--  -->
 <li class="item-card">
 	<a {href} class="item-card-link">
 		<Image
@@ -23,23 +22,21 @@
 			wrapperClasses="item-card-image-container"
 			class="item-card-image"
 		/>
-		<div class="item-card-info-container p-2 border-t border-surface-300-700 **:leading-none space-y-2">
+		<div class="item-card-info-container p-2 border-t border-surface-300-700 **:leading-tight space-y-2">
 			<div class="w-full flex flex-col gap-2">
 				{#if data?.type}
-					<p class="w-fit px-1 py-0.5 text-sm leading-none font-semibold preset-filled-primary-500 rounded-sm">{data?.type?.name}</p>
+					<p class="w-fit px-1 py-0.5 text-sm leading-tight font-semibold preset-filled-primary-500 rounded-sm">{data?.type?.name}</p>
 				{/if}
 				<p class="font-bold text-lg truncate">{data?.name}</p>
 			</div>
 			{#if showDate}
-				<p class="text-sm">Posted: {formatDate(data?.date_published)}</p>
+				<p class="text-sm">{formatDate(data?.date_published)}</p>
 			{/if}
 		</div>
 	</a>
 </li>
 
-
 <style>
-
 	.item-card-link {
 		overflow: hidden;
 		display: grid;
@@ -54,8 +51,7 @@
 		}
 	}
 
-
-	.item-card-image-container {
+	:global(.item-card-image-container) {
 		aspect-ratio: 1;
 		overflow: hidden;
 		display: flex;
@@ -64,14 +60,9 @@
   	color: var(--color-primary-contrast-100-900);
 	}
 
-
-	.item-card-image {
+	:global(.item-card-image) {
 		min-height: 100%;
 		min-width: 100%;
 		object-fit: cover;
 	}
-
-
-
-
 </style>

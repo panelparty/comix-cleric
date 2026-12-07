@@ -45,7 +45,7 @@
     {/if}
   </div>
 
-  <div class="w-full h-fit p-2 grid grid-cols-1 *:leading-none overflow-hidden">
+  <div class="w-full h-fit p-2 grid grid-cols-1 *:leading-tight overflow-hidden">
     <p class="text-xs font-medium uppercase text-primary-500">{item?.type}</p>
     <p class="font-bold truncate" title={item?.media?.title ?? ''}>{item?.media && item?.media != '' ? item?.media?.title : ''}</p>
     {#if item?.hoverText}

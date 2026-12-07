@@ -119,7 +119,7 @@
     <!-- Container -->
     <div class="w-full relative">
       <!-- Heading/title -->
-      <h4 class="h4 leading-none! mb-4">Upload File{maxFiles > 1 ? 's' : ''}</h4>
+      <h4 class="h4 leading-tight! mb-4">Upload File{maxFiles > 1 ? 's' : ''}</h4>
       <!-- File upload form -->
       <form
         class="space-y-4"

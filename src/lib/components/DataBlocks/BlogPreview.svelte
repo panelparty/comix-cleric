@@ -21,7 +21,7 @@
 {#if blogs?.length > 0}
 <Section class="blog-preview-section" wrapperWidth="var(--container-3xl)">
   <!-- Main heading -->
-  <SectionHeading heading="Latest Blog Post" color="surface" />
+  <SectionHeading heading="Latest Blog Post" headingLevel="h3" color="surface" />
 
   <!-- Link to blog post -->
   <a href="/blog/{latest?.slug}" class="button blog-post-link">
@@ -57,7 +57,7 @@
   {#if older?.length > 0}
   <div class="gap-container">
     <!-- Older posts heading -->
-    <h4 class="blog-older-heading">Older Blog Posts</h4>
+    <SectionHeading heading="Older Blog Posts" headingClasses="blog-older-heading" headingLevel="h4" color="surface" />
 
     <!-- Short list of older blog posts -->
     <ul class="blog-older-list">
@@ -105,7 +105,7 @@
 <style>
   :global(.blog-preview-section) {
     background: var(--color-surface-300-700);
-    padding: calc(var(--spacing) * 8) calc(var(--spacing) * 4);
+    padding: calc(var(--spacing) * 4);
   }
 
   .blog-post-link {

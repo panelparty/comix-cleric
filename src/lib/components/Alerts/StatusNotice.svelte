@@ -45,7 +45,7 @@
 	}
 
 	.status-notice-message {
-		line-height: 1;
+		line-height: var(--leading-tight);
 	}
 	.status-notice-message strong {
 		font-weight: 700;

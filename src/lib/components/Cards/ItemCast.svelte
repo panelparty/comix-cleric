@@ -1,17 +1,19 @@
 ﻿<script>
-
   // Utility imports
   import { renderMarkdown } from "$lib/utils/sanitize/output";
 
   // Export props
-  let { data } = $props()
+  let {
+    data,
+    href
+  } = $props()
 
+  // Component states
   let nicknames = $derived(data?.nickname?.split(', '));
-
 </script>
 
 <!-- Cast item container -->
-<div class="grid grid-cols-1 overflow-hidden">
+<a {href} class="grid grid-cols-1 overflow-hidden">
   <!-- Cast type -->
   <small class="truncate -mb-1">{data?.story_role?.type}</small>
   <!-- Cast nickname/name -->
@@ -32,4 +34,4 @@
       {@html renderMarkdown(data?.blurb ?? '')?.html}
     </div>
   {/if}
-</div>
+</a>
