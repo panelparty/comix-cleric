@@ -77,7 +77,7 @@
 /* Theme overrides */
 [data-theme] {
   /* The single scalar change this to 0 for sharp, 2 for extra round, etc. */
-  --radius-scale: 0;
+  --radius-scale: 1;
   
   /* Base radius values (unscaled) */
   --radius-base-default: 0.375rem;
@@ -114,7 +114,7 @@
 }
 
 @layer base {
-  :root {
+  * {
     border-color: var(--color-surface-200-800);
   }
 
@@ -166,10 +166,6 @@
 
 /* Custom component styles */
 @layer components {
-  .border {
-    border-color: var(--color-surface-200-800);
-  }
-
   .auth-card {
     background-image:
       radial-gradient(

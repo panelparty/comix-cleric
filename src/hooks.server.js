@@ -1,11 +1,18 @@
-// Utilities
+// SvelteKit utils
 import { redirect } from "@sveltejs/kit";
-import { isArray } from "lodash-es";
 import { sequence } from "@sveltejs/kit/hooks";
+
+// Utilities
+import { isArray } from "lodash-es";
 import { csrf } from "./hooks/csrf";
 import { validateRequest } from "$lib/utils/bots/botProtections";
-import { consoleLog, consoleError, consoleWarn, consoleSuccess } from "$lib/utils/debug";
+import { consoleLog, consoleError, consoleWarn, consoleSuccess, consoleInfo } from "$lib/utils/debug";
 import { rateLimit } from "./hooks/rateLimit";
+import { sanitizeInput } from "$lib/utils/sanitize/input";
+import { generateToken } from "$lib/utils/crypt";
+
+// Env
+import { env } from "$env/dynamic/private";
 
 // ComixCleric client initialization
 import { ComixCleric } from "$lib/ComixClericLib/ComixCleric.js";
@@ -60,7 +67,6 @@ schedule.scheduleJob("* * * * *", async () => {
 
 // Syntax highlighter for Markdown (Shiki)
 import { highlighterPromise } from '$lib/utils/highlighter.js';
-import { sanitizeInput } from "$lib/utils/sanitize/input";
 await highlighterPromise;
 
 // Define paths exempt from CSRF checks (e.g., public forms or APIs)
@@ -68,6 +74,9 @@ const allowedPaths = [];
 
 // Define trusted origins allowed to make cross-origin form submissions
 const allowedOrigins = [];
+
+// Generate setup token
+let setup_token = env?.SETUP_TOKEN || generateToken();
 
 // Main hooks handler function
 export const handle = sequence(
@@ -123,6 +132,18 @@ export const handle = sequence(
 
         // Make global settings available to layout/page server locals object.
         event.locals.settings = settings?.[0] ?? {};
+
+        if (
+          !event.locals?.settings ||
+          !event.locals?.settings?.setup_complete
+        ) {
+          consoleWarn("App setup not completed!");
+          event.locals.setup_token = setup_token;
+          consoleInfo(
+            "To complete app setup, visit the following link in a web browser:",
+            event.url.origin + "/api/setup?token=" + event.locals.setup_token
+          );
+        }
       } catch (e) {
         consoleError("Error in hooks:", e);
         event.locals.settings = {};

@@ -29,11 +29,28 @@ import { error } from "@sveltejs/kit";
 import { redirect } from "@sveltejs/kit";
 
 // Load page data
-export const load = async ({ locals, params }) => {
+export const load = async ({ locals, params, url }) => {
   // If app is set up, redirect to homepage.
   if (locals?.settings?.setup_complete) {
     throw redirect(303, "/");
   }
+
+  // Get token from search params
+  let token = url.searchParams.get("token");
+
+  // If token is missing or does not match
+  if (
+    !token ||
+    token != locals?.setup_token
+  ) {
+
+    consoleError("Setup token missing!");
+    return;
+  }
+
+  return {
+    can_setup: true
+  };
 };
 
 // Form actions
