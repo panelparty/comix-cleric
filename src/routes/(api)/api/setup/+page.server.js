@@ -17,6 +17,7 @@ import {
 
 // Utilities
 import { formAction } from "$lib/utils/api/handler.js";
+import { checkToken } from "$lib/utils/crypt.js";
 import { consoleError, consoleInfo, consoleSuccess } from "$lib/utils/debug.js";
 import {
   displaynameSchema,
@@ -27,6 +28,9 @@ import {
 } from "$lib/utils/validation/schema.js";
 import { error } from "@sveltejs/kit";
 import { redirect } from "@sveltejs/kit";
+
+// Conflict prevention
+let setup_running = false;
 
 // Load page data
 export const load = async ({ locals, params, url }) => {
@@ -39,74 +43,83 @@ export const load = async ({ locals, params, url }) => {
   let token = url.searchParams.get("token");
 
   // If token is missing or does not match
-  if (
-    !token ||
-    token != locals?.setup_token
-  ) {
+  if (!checkToken(token, locals?.setup_token))
+    return { can_setup: false, token };
 
-    consoleError("Setup token missing!");
-    return;
-  }
-
-  return {
-    can_setup: true
-  };
+  return { can_setup: true, token};
 };
 
 // Form actions
 export const actions = {
   // Setup
   setup: formAction(async ({ data, db, auth, locals }) => {
-    consoleInfo("Attempting setup...");
-    
-    if (locals?.settings?.setup_complete) {
-      consoleError("Setup already completed.");
-      throw redirect(303, "/");
+    try {
+      // Fail early if setup is running
+      if (setup_running) return { success: false, error: "Setup already in progress." };
+  
+      // Get token from formData
+      const token = data.get("token");
+  
+      // Check token validity
+      if (!checkToken(token, locals?.setup_token)) throw error(403, "Invalid token");
+      
+      if (locals?.settings?.setup_complete) {
+        consoleError("Setup already completed.");
+        throw redirect(303, "/");
+      }
+  
+      // Start setup process
+      consoleInfo("Attempting setup...");
+      setup_running = true;
+  
+      const email = data.get("email");
+      const username = data.get("username");
+      const displayname = data.get("displayname");
+      const password = data.get("password");
+      const passwordConfirm = data.get("passwordConfirm");
+  
+      const invalid = serverValidate(
+        [emailSchema, email],
+        [usernameSchema, username],
+        [displaynameSchema, displayname],
+        [passSchema, password],
+        [passSchema, passwordConfirm],
+      );
+      if (invalid) {
+        return invalid;
+      }
+  
+      if (password != passwordConfirm) {
+        throw error(400, "Passwords do not match.");
+      }
+  
+      const resUser = await auth.signUpEmail({
+        email,
+        password,
+        name: username,
+      });
+      
+      await db.update("user", resUser?.user?.id, {
+        status: "active",
+        username,
+        displayname,
+        project_role: "Creator",
+        emailVerified: true,
+        owner: true,
+        role: "admin",
+      });
+  
+      // Auto-login (does not populate well without logging back out)
+      // await auth.signInEmail({
+      //   email: email,
+      //   password: password,
+      // });
+  
+      // Submit default database data with custom values.
+      await seedDB(db, data, resUser?.user);
+    } finally {
+      setup_running = false;
     }
-
-    const email = data.get("email");
-    const username = data.get("username");
-    const displayname = data.get("displayname");
-    const password = data.get("password");
-    const passwordConfirm = data.get("passwordConfirm");
-
-    const invalid = serverValidate(
-      [emailSchema, email],
-			[usernameSchema, username],
-			[displaynameSchema, displayname],
-			[passSchema, password],
-			[passSchema, passwordConfirm],
-		);
-		if (invalid) return invalid;
-
-    if (password != passwordConfirm) {
-      throw error(400, "Passwords do not match.");
-    }
-
-    const resUser = await auth.signUpEmail({
-      email,
-      password,
-      name: username,
-    });
-    
-    await db.update("user", resUser?.user?.id, {
-      status: "active",
-      username,
-      displayname,
-      project_role: "Creator",
-      emailVerified: true,
-      owner: true,
-      role: "admin",
-    });
-
-    // Auto-login (does not populate well without logging back out)
-    // await auth.signInEmail({
-    //   email: email,
-    //   password: password,
-    // });
-
-    // Submit default database data with custom values.
-    await seedDB(db, data, resUser?.user);
 
     return {};
   }, { admin: false, user: false }),
@@ -115,97 +128,58 @@ export const actions = {
 // Submits default database data
 // Add formData to use custom values from form inputs
 async function seedDB(db, formData, user) {
-  consoleInfo("Seeding database...");
-  let resGlobals = {};
-
   // Seed the database with the existing datasets
-  try {
-    // Add Languages/Locale data
-    languages.forEach(async (item) => {
-      try {
-        await db.create("languages", item);
-      } catch (e) { consoleError(e); }
-    });
-    consoleSuccess("Inserted Languages");
+  consoleInfo("Seeding database...");
 
-    // Add Globals data
-    globals.forEach(async (item) => {
-      try {
-        resGlobals = await db.create("globals", item);
-      } catch (e) { consoleError(e); }
-    });
-    consoleSuccess("Inserted Globals");
+  // Add Languages/Locale data
+  await Promise.all(languages.map((item) => db.create("languages", item)));
+  consoleSuccess("Inserted Languages");
 
-    // Add Content Ratings data
-    content_ratings.forEach(async (item) => {
-      try {
-        await db.create("content_ratings", item);
-      } catch (e) { consoleError(e); }
-    });
-    consoleSuccess("Inserted Content Ratings");
+  // Add Globals data
+  // (Also make it available for later use)
+  const [resGlobals] = await Promise.all(globals.map((item) => db.create("globals", item)));
+  consoleSuccess("Inserted Globals");
 
-    // Add Series data
-    await db.create("series", series[0]);
-    consoleSuccess("Inserted Series");
+  // Add Content Ratings data
+  await Promise.all(content_ratings.map((item) => db.create("content_ratings", item)));
+  consoleSuccess("Inserted Content Ratings");
 
-    // Add Themes data
-    await db.create("themes", themes[0]);
-    consoleSuccess("Inserted Themes");
+  // Add Series data
+  await db.create("series", series[0]);
+  consoleSuccess("Inserted Series");
 
-    // Add Pages data
-    pages.forEach(async (item) => {
-      try {
-        await db.create("pages", item);
-      } catch (e) { consoleError(e); }
-    });
-    consoleSuccess("Inserted Pages");
+  // Add Themes data
+  await db.create("themes", themes[0]);
+  consoleSuccess("Inserted Themes");
 
-    // Add Links data
-    links.forEach(async (item) => {
-      try {
-        await db.create("links", {...item, user: user?.id});
-      } catch (e) { consoleError(e); }
-    });
-    consoleSuccess("Inserted Links");
+  // Add Pages data
+  await Promise.all(pages.map((item) => db.create("pages", item)));
+  consoleSuccess("Inserted Pages");
 
-    // Add Update Types data
-    update_types.forEach(async (item) => {
-      try {
+  // Add Links data
+  await Promise.all(links.map((item) => db.create("links", {...item, user: user?.id})));
+  consoleSuccess("Inserted Links");
 
-      } catch (e) { consoleError(e); }
-      await db.create("update_types", item);
-    });
-    consoleSuccess("Inserted Update Types");
+  // Add Update Types data
+  await Promise.all(update_types.map((item) => db.create("update_types", item)));
+  consoleSuccess("Inserted Update Types");
 
-    // Add Blog Types data
-    blog_types.forEach(async (item) => {
-      try {
-        await db.create("blog_types", item);
-      } catch (e) { consoleError(e); }
-    });
-    consoleSuccess("Inserted Blog Types");
+  // Add Blog Types data
+  await Promise.all(blog_types.map((item) => db.create("blog_types", item)));
+  consoleSuccess("Inserted Blog Types");
 
-    // Add Cast Types data
-    cast_types.forEach(async (item) => {
-      try {
-        await db.create("cast_types", item);
-      } catch (e) { consoleError(e); }
-    });
-    consoleSuccess("Inserted Cast Types");
+  // Add Cast Types data
+  await Promise.all(cast_types.map((item) => db.create("cast_types", item)));
+  consoleSuccess("Inserted Cast Types");
 
-    // Add Gallery Types data
-    gallery_types.forEach(async (item) => {
-      try {
-        await db.create("gallery_types", item);
-      } catch (e) { consoleError(e); }
-    });
-    consoleSuccess("Inserted Gallery Types");
+  // Add Gallery Types data
+  await Promise.all(gallery_types.map((item) => db.create("gallery_types", item)));
+  consoleSuccess("Inserted Gallery Types");
 
-    // If all else completes successfully, set the completed flag
-    await db.update("globals", resGlobals?.id, {
-      setup_complete: true,
-    });
-  } catch (e) { consoleError(e); }
+  // If all else completes successfully, set the completed flag
+  await db.update("globals", resGlobals?.id, {
+    setup_complete: true,
+  });
 
   // All steps completed
   consoleSuccess("Done!");

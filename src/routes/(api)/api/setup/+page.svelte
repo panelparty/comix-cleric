@@ -28,7 +28,8 @@
   let showPass = $state(false);
 
   // Form submit handler
-  const handleSubmit = ({ formData }) => { // `formData` is passed by the `use:enhance` attribute on the form element.
+  const handleSubmit = ({ formData }) => {
+    formData.append("token", data?.token);
     loading = true;
 
     // Once we get a response from the server...
@@ -39,7 +40,7 @@
         toastSuccess("App setup was successful!", "Welcome to your new site!");
         goto('/_cc_admin');
       } else {
-        toastError("Failed to setup!", result?.data?.error);
+        toastError("Failed to setup!", result?.data?.error ?? result?.error?.message);
       }
       loading = false;
     };

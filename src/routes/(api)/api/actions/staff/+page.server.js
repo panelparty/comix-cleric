@@ -10,7 +10,9 @@ import { usernameSchema } from "$lib/utils/validation/schema";
 import { setBoolean } from "$lib/utils/utils.js";
 
 export const actions = {
+  // Create new staff member
   create: formAction(async ({ data, db, auth, user, locals }) => {
+    // Get form data
     let email = data.get("email");
     let password = data.get("password");
     let avatar = data.get("avatar");
@@ -21,11 +23,13 @@ export const actions = {
     let role = data.get("role");
     let owner = setBoolean(data.get("owner"));
 
+    // Validate inputs
     const invalid = serverValidate(
       [usernameSchema, username]
     );
     if (invalid) return invalid;
 
+    // Sanitize inputs
     const sanitized = sanitizeFields({
       description,
     });
@@ -35,7 +39,7 @@ export const actions = {
       owner = false;
     }
     
-    // If owner is set "true", user must be "admin"
+    // If owner is set "true", user role must be set as "admin"
     if (owner) {
       role = "admin";
     }
@@ -60,10 +64,12 @@ export const actions = {
       emailVerified: true,
     });
 
+    // Return new user item (for redirect)
     return { new_item: resUpdate?.user };
   }),
 
   update: formAction(async ({ data, db, user, locals }) => {
+    // Get form data
     let id = data.get("id");
     let avatar = data.get("avatar");
     let username = data.get("username");
@@ -73,26 +79,25 @@ export const actions = {
     let role = data.get("role");
     let owner = setBoolean(data.get("owner"));
 
+    // Validate inputs
     const invalid = serverValidate(
       [usernameSchema, username]
     );
     if (invalid) return invalid;
 
+    // Sanitize inputs
     const sanitized = sanitizeFields({
       description,
     });
 
-    const userRef = db.findOne("user", id);
-
-    
-    // If current user is not an owner and reference user is an owner, do not change status.
-    if (!user?.owner && userRef?.owner && user?.id != userRef?.id) {
-      owner = userRef?.owner;
-    }
+    // Get reference to target user
+    const userRef = await db.findOne("user", id);
+    if (!userRef) return { success: false, error: "User not found." };
 
     // Non-owners cannot set other owners
+    const targetIsOwner = userRef.owner === true || userRef.owner === "true";
     if (!user?.owner) {
-      owner = false;
+      owner = targetIsOwner;
     }
     
     // If owner is set "true", user must be "admin"
@@ -112,18 +117,19 @@ export const actions = {
       owner,
     });
 
+    // TODO: May not be required
     return {};
   }),
 
   // Delete user from database
   delete: formAction(async ({ data, auth }) => {
+    // Get form data
     const userID = data.get("id");
 
     // Get a fresh reference to the user data
     const refUser = await auth.getUser(userID);
 
     // If the user is marked as an owner, prevent deletion
-    // Handle both boolean and string representations
     const isOwner = refUser?.owner === true || refUser?.owner === "true";
     if (isOwner) {
       throw error(403, "Owners cannot be removed.");
@@ -145,8 +151,10 @@ export const actions = {
       throw error(403, "The last remaining account cannot be removed.");
     }
 
+    // If other checks passed, delete the user
     const res = await auth.deleteUser(userID);
 
+    // Return the form action
     return { action: "delete" };
   }),
 };
